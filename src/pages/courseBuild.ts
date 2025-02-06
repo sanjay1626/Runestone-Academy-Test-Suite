@@ -1,0 +1,70 @@
+import { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
+
+export class CourseBuildPage {
+  
+  page: Page;
+
+  // Locators for the course creation form
+  private institution = '#institution';
+  private state = '#state';
+  private courseLevel = '#courselevel';
+  private courseTypeOverview = 'input[name="coursetype"][value="overview"]';
+  private projectNameInput = '#projectname';
+  private allowPairsCheckbox = '#allowpairs';
+  private startDateInput = '#startdate';
+  private submitButton = 'input.btn.btn-default';
+  private courseTitleHeader = 'h1';
+
+  // Constructor to initialize the page
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  // New function to set institution
+  async setInstitution(institution: string) {
+    await this.page.locator(this.institution).fill(institution);
+  }
+
+  // New function to set state
+  async setState(state: string) {
+    await this.page.locator(this.state).selectOption({ value: state });
+  }
+
+  // New function to set course level
+  async setCourseLevel(level: string) {
+    await this.page.locator(this.courseLevel).selectOption({ value: level });
+  }
+
+  // New function to set course type to "overview"
+  async setCourseType() {
+    await this.page.locator(this.courseTypeOverview).click();
+  }
+
+  // New function to set project name
+  async setProjectName(projectName: string) {
+    await this.page.locator(this.projectNameInput).fill(projectName);
+  }
+
+  // New function to click allow pairs checkbox
+  async toggleAllowPairs() {
+    await this.page.locator(this.allowPairsCheckbox).click();
+  }
+
+  // New function to set the start date
+  async setStartDate(date: string) {
+    await this.page.locator(this.startDateInput).click();
+    await this.page.locator(`td.day[data-date="${date}"]`).waitFor({ state: 'visible' });
+    await this.page.locator(`td.day[data-date="${date}"]`).click();
+  }
+
+  // New function to submit the form
+  async submitForm() {
+    await this.page.locator(this.submitButton).click();
+  }
+
+  // New function to verify the course title in the header
+  async verifyCourseTitle(expectedTitle: string) {
+    await expect(this.page.locator(this.courseTitleHeader)).toHaveText(expectedTitle);
+  }
+}
