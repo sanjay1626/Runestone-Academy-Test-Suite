@@ -8,6 +8,8 @@
 project-root/
 ├── playwright.config.ts          # Playwright configuration
 ├── src/
+│   ├── data/
+│   │   └── user.ts               # Data object for a user
 │   ├── pages/
 │   │   └── loginPage.ts          # Page Object Model for the login page
 │   ├── tests/
@@ -39,7 +41,7 @@ project-root/
 1. Clone this repository:
 
 ```
-git clone https://github.com/bnoggle/Runestone-Academy.git
+git clone https://github.com/bnoggle/Runestone-Academy-Test-Suite.git
 cd Runestone-Academy
 ```
 
