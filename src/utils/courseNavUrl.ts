@@ -1,5 +1,5 @@
 export const courseNavUrl = {
-    logoUrl : 'https://runestone.academy/',
+    logoUrl : 'runestone.academy/',
     courseHomeUrl : '/ns/course/index',
     assignmentsUrl : '/assignment/student/chooseAssignment',
     practiceUrl : /\/assignments\/practice/,
