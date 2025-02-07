@@ -3,7 +3,7 @@ import { beforeEach } from 'node:test';
 import { LoginPage } from '../pages/loginPage';
 //import { CourseHome } from '../pages/courseHomePage';
 //import { CourseHomePage } from '../pages/CourseHomePage';
-import { CourseHomePage } from '../pages/courseHomePage';
+import { CourseHomePage } from '../pages/CourseHomePage';
 import { TextbookPage } from '../pages/textbookPage';
 import { testData } from '../utils/testData';
 import {test,expect } from '@playwright/test';
