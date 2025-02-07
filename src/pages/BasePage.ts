@@ -1,6 +1,16 @@
 import { expect, Page } from '@playwright/test';
 
 
+// The idea of this page is to capture elements and operations common to Runestone Academy
+// Suce as logging in, navigating via the header (both when logged in and when not logged in)
+// and the user menu (also when both logged in and not logged in).
+//
+// As the first cohort of engineers who built this suite built selectors for navigational elements
+// in the header and footer into separate Page Object Model files, this base page object model
+// will initially copy the selectors and methods from that file into this file; after then updating
+// the related test spec files and then removing the (original) redundant page object files.
+// These will include loginPage, logOutPage, FooterLoggedOut, HeaderLoggedOut, and userMenuNavigation.
+
 export class BasePage { 
   page: Page;
 
