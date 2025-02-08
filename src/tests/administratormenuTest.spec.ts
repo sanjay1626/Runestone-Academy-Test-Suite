@@ -2,7 +2,7 @@ import { beforeEach } from "node:test";
 import { LoginPage } from "../pages/loginPage";
 import { testData } from "../utils/testData";
 import { test, expect } from "@playwright/test";
-import { AdministratorMenuPage } from "../pages/administratorMenuPage";
+import { AdministratorMenuPage } from "../pages/AdministratorMenuPage";
 
 //Given-user is logged in and in the admin navigation menu
   test.beforeEach(async ({ page }) => {

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { HeaderLoggedOutPage } from '../pages/headerLoggedOutPage'; // Adjust the import path as needed
+import { HeaderLoggedOutPage } from '../pages/HeaderLoggedOutPage'; // Adjust the import path as needed
 import type { Page } from '@playwright/test'; // Added import for Page type
 
 test.describe('Runestone Academy Navigation Tests (Logged Out)', () => {

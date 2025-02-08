@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { FooterLoggedOutPage } from '../pages/footerLoggedOutPage'; // Ensure path is correct
+import { FooterLoggedOutPage } from '../pages/FooterLoggedOutPage'; // Ensure path is correct
 
 test.describe('Navigation Logged Out Footer', () => {
     let footerPage: FooterLoggedOutPage;
