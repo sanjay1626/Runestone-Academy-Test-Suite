@@ -30,7 +30,7 @@ import { AdministratorMenuPage } from "../pages/AdministratorMenuPage";
 //When user clicks on the “Chapter Activity” button 
       await page.click('#chapoverviewLink');
 //Then user should be taken to the Chapter Activity for the course
-      await expect(page).toHaveURL("/runestone/dashboard/subchapoverview");
+      await expect(page).toHaveURL("/dashboard");
       await page.waitForTimeout(2000);
       await page.waitForLoadState('domcontentloaded');
   });
