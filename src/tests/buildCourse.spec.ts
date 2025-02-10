@@ -22,8 +22,8 @@ test('should create a new course', async ({ page }) => {
     const courseBuildPage = new CourseBuildPage(page);
 
     // Step 1: Set institution
-    await courseBuildPage.setInstitution('James Logan');
-    await expect(page.locator('#institution')).toHaveValue('James Logan');
+    await courseBuildPage.setInstitution('Professor Elia');
+    await expect(page.locator('#institution')).toHaveValue('Professor Elia');
 
     // Step 2: Set state
     await courseBuildPage.setState('CA');
@@ -41,7 +41,7 @@ test('should create a new course', async ({ page }) => {
     // Generate a random string (you can adjust the length if needed)
   const randomString = Math.random().toString(36).substring(2, 10); // Generates a random string of length 8
   // Combine it with a fixed part of the name
-  const courseName = `jameslogan_overview_${randomString}`;
+  const courseName = `ProfessorElia_overview${randomString}`;
     await page.locator('#projectname').fill(courseName);
     await expect(page.locator('#projectname')).toHaveValue(courseName);
   
