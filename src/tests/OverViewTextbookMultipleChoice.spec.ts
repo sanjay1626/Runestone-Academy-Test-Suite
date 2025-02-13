@@ -2,7 +2,7 @@ import { LoginPage } from '../pages/loginPage';
 import { testData } from '../utils/testData';
 import {test,expect } from '@playwright/test';
 import { SignUpPage } from '../pages/signupPage';
-import { OverviewTextbookMultipleChoicePage } from '../pages/OverviewTextbookMultipleChoicePage';
+import { OverviewTextbookMultipleChoicePage } from '../pages/TextbookPages/OverviewTextbookMultipleChoicePage';
 
 test.beforeEach(async ({ page }) => {
     console.log(`Running ${test.info().title}`);
