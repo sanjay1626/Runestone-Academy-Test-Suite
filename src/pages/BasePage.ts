@@ -44,8 +44,15 @@ export class BasePage {
   private requestInvoiceLink = "//a[normalize-space(text())='Request Invoice']";
 
   
-  // ----- Course Home Student Navigation ----- // 
+ 
 
+async clickOKOnDialog(){
+    console.log('Clicking OK on expected confirmation dialog');
+    this.page.once('dialog', async (dialog) => {
+        console.log(`Dialog message: ${dialog.message()}`);
+        await dialog.accept(); // Clicks OK on the confirmation dialog
+    });
+}
 
   // Checks if clicking the logo navigates to the correct page
   async clickLogo() {

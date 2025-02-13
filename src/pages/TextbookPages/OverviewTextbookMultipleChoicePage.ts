@@ -1,10 +1,12 @@
 import { Page, expect } from '@playwright/test';
-import {generateUniqueUsername} from '../utils/testRandom';
+import {generateUniqueUsername} from '../../utils/testRandom';
+import { TextbookPage } from '../textbookPage';
 
-export class OverviewTextbookMultipleChoicePage {
+export class OverviewTextbookMultipleChoicePage extends TextbookPage{
   page: Page;
 
   constructor(page: Page) {
+    super(page);
     this.page = page;
   }
 
