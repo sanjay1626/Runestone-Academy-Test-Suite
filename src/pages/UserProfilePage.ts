@@ -9,4 +9,22 @@ export class UserProfilePage extends BasePage{
     super(page);
     this.page = page;
   }
+
+
+// Page element selectors
+private deleteAccountCheckbox = "#delacct";
+private deleteAccountButton = "input[value='Delete']"; 
+
+
+
+// Action Methods
+async clickDeleteAccountCheckbox() {
+  await this.page.click(this.deleteAccountCheckbox);
+}
+
+async clickDeleteAccountButton() {
+  await this.page.click(this.deleteAccountButton);
+}
+
+//A JavaScript confirmation dialog box appears - the BasePage has a method clickOKOnDialog()
 }
