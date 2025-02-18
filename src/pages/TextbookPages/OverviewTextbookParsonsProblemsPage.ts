@@ -8,7 +8,6 @@ export class OverviewTextbookParsonsProblemsPage extends TextbookPage{
     super(page);
     this.page = page;
   }
-
   // Section Selectors //
 Section2_3 = "//section[@id='parsons-problems-mixed-up-blocks']"
 Section2_3_1 = "//section[@id='graph-based-grading']"
