@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { Course } from '../data/course';
 
 export class CourseBuildPage {
   
