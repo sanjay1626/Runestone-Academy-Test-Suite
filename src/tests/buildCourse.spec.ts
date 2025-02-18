@@ -3,6 +3,7 @@ import { testData } from '../utils/testData';
 import { LoginPage } from '../pages/loginPage';
 import { CourseBuildPage } from '../pages/courseBuild';
 import { generateUniqueCourseName } from '../utils/testRandom';
+import { Course } from '../data/course';
 
 test.beforeEach(async ({ page }) => {
     const loginPage = new LoginPage(page);
@@ -20,6 +21,8 @@ test.beforeEach(async ({ page }) => {
 
 test('should create a new course', async ({ page }) => {
     const courseBuildPage = new CourseBuildPage(page);
+    let newCourse = new Course();
+    newCourse = newCourse.getRandomCourseName();
 
     // Step 1: Set institution
     await courseBuildPage.setInstitution('Professor Elia');
