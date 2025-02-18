@@ -18,11 +18,8 @@ private deleteAccountButton = "input[value='Delete']";
 
 
 // Action Methods
-async clickDeleteAccountCheckbox() {
+async deleteUser() {
   await this.page.click(this.deleteAccountCheckbox);
-}
-
-async clickDeleteAccountButton() {
   await this.page.click(this.deleteAccountButton);
 }
 
