@@ -107,4 +107,6 @@ parsons6ResetButton = "//button[@id='parsons-6-reset']"
 simpleDagSourceShowButton = "//button[@id='proof_blocks_src_show']"
 simpleDagSourceBox = "//div[@id='proof_blocks_src']"
 simpleDagSourceHideButton = "//button[@id='proof_blocks_src_hide']"
+// Functions // 
+
 }
