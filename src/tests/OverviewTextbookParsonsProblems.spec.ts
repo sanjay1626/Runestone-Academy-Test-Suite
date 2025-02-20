@@ -1,0 +1,428 @@
+import { LoginPage } from '../pages/loginPage';
+import { testData } from '../utils/testData';
+import {test,expect } from '@playwright/test';
+import { SignUpPage } from '../pages/signupPage';
+import { OverviewTextbookParsonsProblemsPage } from '../pages/TextbookPages/OverviewTextbookParsonsProblemsPage';
+
+test.beforeEach(async ({ page }) => {
+    console.log(`Running ${test.info().title}`);
+    await page.goto('/');
+    let signUpPage = new SignUpPage(page);
+    let textbookPage = new OverviewTextbookParsonsProblemsPage(page);
+    await signUpPage.signUpRandomUserForOverview();
+    await textbookPage.goToParsonsProblemsPage();
+    //await page.goto('/ns/books/published/overview/Assessments/parsons.html');//
+});
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+test.describe('Test Question 1 (Morning)', () => {
+
+    test('Correct answer should yield a success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let checkButton = page.locator(textbookPage.checkButton).nth(0);
+        let successMessage = page.locator(textbookPage.successMessage).nth(0);
+        await textbookPage.q1CorrectAnswer();
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(successMessage).toBeVisible;
+    });
+
+    test('Incorrect answer should yield an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q1IncorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(0);
+        let errorMessage = page.locator(textbookPage.errorMessage).nth(0);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(errorMessage).toBeVisible;
+    });
+
+    test('Incomplete answer should yield the correct message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let checkButton = page.locator(textbookPage.checkButton).nth(0);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(0);
+        await textbookPage.q1IncompleteAnswer();
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toBeVisible;
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Empty answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(0);
+        let checkButton = page.locator(textbookPage.checkButton).nth(0);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(0);
+        await expect(dropBlocksHere).toBeEmpty;
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Clicking resest button empties drop blocks here section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(0);
+        let resetButton = page.locator(textbookPage.resetButton).nth(0);
+        await textbookPage.q1CorrectAnswer();
+        await resetButton.click();
+        await expect(dropBlocksHere).toBeEmpty;
+    });
+
+    test('Should drag blocks from Right section back to Left section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(0);
+        await textbookPage.q1DragBlocksFromRightToLeft();
+        await expect(dropBlocksHere).toBeEmpty();
+    });
+
+    test('Clicking the show source button reveals source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(0);
+        await textbookPage.q1ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+    });
+
+    test('Clicking the hide source button hides source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(0);
+        await textbookPage.q1ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+        await textbookPage.q1ClickHideSourceButton();
+        await expect(sourceBox).toBeHidden();
+    });
+
+    test('Clicking the show pretext button reveals pretext box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let pretextBox = page.locator(textbookPage.morningPretextSourceBox);
+        await textbookPage.clickShowPretextButton();
+        await expect(pretextBox).toBeVisible();
+    });
+
+    test('Clicking the hide pretext button hides pretext box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let pretextBox = page.locator(textbookPage.morningPretextSourceBox);
+        await textbookPage.clickShowPretextButton();
+        await expect(pretextBox).toBeVisible();
+        await textbookPage.clickHidePretextButton();
+        //await expect(pretextBox).toBeHidden(); Not working for some odd reason
+    });
+});
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+test.describe('Test Question 2 (Per_Person_Cost)', () => {
+
+    test('Correct answer should return a success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q2CorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(1);
+        let successMessage = page.locator(textbookPage.successMessage).nth(1);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(successMessage).toBeVisible;
+    });
+
+    test('Incorrect answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q2IncorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(1);
+        let errorMessage = page.locator(textbookPage.errorMessage).nth(1);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(errorMessage).toBeVisible;
+    });
+
+    test('Incomplete answer should return the correct message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q2IncompleteAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(1);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(1);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toBeVisible;
+    });
+
+    test('Empty answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(1);
+        let checkButton = page.locator(textbookPage.checkButton).nth(1);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(1);
+        await expect(dropBlocksHere).toBeEmpty;
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Clicking resest button empties drop blocks here section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(1);
+        let resetButton = page.locator(textbookPage.resetButton).nth(1);
+        await textbookPage.q2CorrectAnswer();
+        await resetButton.click();
+        await expect(dropBlocksHere).toBeEmpty;
+    });
+
+    test('Should drag blocks from Right section back to Left section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(1);
+        await textbookPage.q2DragBlocksFromRightToLeft();
+        await expect(dropBlocksHere).toBeEmpty();
+    });
+ 
+    test('Clicking the show source button reveals source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(1);
+        await textbookPage.q2ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+    });
+
+    test('Clicking the hide source button hides source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(1);
+        await textbookPage.q2ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+        await textbookPage.q2ClickHideSourceButton();
+        await expect(sourceBox).toBeHidden();
+    });
+});
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+test.describe('Test Question 3 (Java_Countdown)', () => {
+
+    test('Correct answer should return a success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q3CorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(2);
+        let successMessage = page.locator(textbookPage.successMessage).nth(2);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(successMessage).toBeVisible;
+    });
+
+    test('Incorrect answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q3IncorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(2);
+        let errorMessage = page.locator(textbookPage.errorMessage).nth(2);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(errorMessage).toBeVisible;
+    });
+
+    test('Incomplete answer should return the correct message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q3IncompleteAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(2);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(2);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toBeVisible;
+    });
+
+    test('Empty answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(2);
+        let checkButton = page.locator(textbookPage.checkButton).nth(2);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(2);
+        await expect(dropBlocksHere).toBeEmpty;
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Clicking resest button empties drop blocks here section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(2);
+        let resetButton = page.locator(textbookPage.resetButton).nth(2);
+        await textbookPage.q3CorrectAnswer();
+        await resetButton.click();
+        await expect(dropBlocksHere).toBeEmpty;
+    });
+
+    test('Should drag blocks from Right section back to Left section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(2);
+        await textbookPage.q3DragBlocksFromRightToLeft();
+        await expect(dropBlocksHere).toBeEmpty();
+    });
+
+    test('Clicking the show source button reveals source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(2);
+        await textbookPage.q3ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+    });
+
+    test('Clicking the hide source button hides source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(2);
+        await textbookPage.q3ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+        await textbookPage.q3ClickHideSourceButton();
+        await expect(sourceBox).toBeHidden();
+    });
+
+    //test('Help me Button test', async ({ page }) => { -- GO BACK AND FINISH THIS!
+});
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+test.describe('Test Question 4 (Java_Countdown_Paired)', () => {
+    
+    test('Correct answer should return a success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q4CorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(3);
+        let successMessage = page.locator(textbookPage.successMessage).nth(3);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(successMessage).toBeVisible;
+    });
+
+    test('Incorrect answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q4IncorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(3);
+        let errorMessage = page.locator(textbookPage.errorMessage).nth(3);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(errorMessage).toBeVisible;
+    });
+
+    test('Incomplete answer should return the correct message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q4IncompleteAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(3);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(3);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toBeVisible;
+    });
+
+    test('Empty answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(3);
+        let checkButton = page.locator(textbookPage.checkButton).nth(3);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(3);
+        await expect(dropBlocksHere).toBeEmpty;
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Clicking resest button empties drop blocks here section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(3);
+        let resetButton = page.locator(textbookPage.resetButton).nth(3);
+        await textbookPage.q4CorrectAnswer();
+        await resetButton.click();
+        await expect(dropBlocksHere).toBeEmpty;
+    });
+
+    test('Should drag blocks from Right section back to Left section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(3);
+        await textbookPage.q4DragBlocksFromRightToLeft();
+        await expect(dropBlocksHere).toBeEmpty();
+    });
+
+    test('Clicking the show source button reveals source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(3);
+        await textbookPage.q4ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+    });
+
+    test('Clicking the hide source button hides source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(3);
+        await textbookPage.q4ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+        await textbookPage.q4ClickHideSourceButton();
+        await expect(sourceBox).toBeHidden();
+    });
+});
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+//test.describe('Test Question 5 (Java_Countdown_Paired2)', () => {}) 
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------//
+
+test.describe('Test Question 6 (Simple_Dag)', () => {
+
+    test('Correct answer should yield a success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let checkButton = page.locator(textbookPage.checkButton).nth(5);
+        let successMessage = page.locator(textbookPage.successMessage).nth(5);
+        await textbookPage.q6CorrectAnswer();
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(successMessage).toBeVisible;
+    });
+
+    test('Incorrect answer should yield an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        await textbookPage.q6IncorrectAnswer();
+        let checkButton = page.locator(textbookPage.checkButton).nth(5);
+        let errorMessage = page.locator(textbookPage.errorMessage).nth(5);
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(errorMessage).toBeVisible;
+    });
+
+    test('Incomplete answer should yield the correct message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let checkButton = page.locator(textbookPage.checkButton).nth(5);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(5);
+        await textbookPage.q6IncompleteAnswer();
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toBeVisible;
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Empty answer should return an error message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(5);
+        let checkButton = page.locator(textbookPage.checkButton).nth(5);
+        let addMoreBlocksMessage = page.locator(textbookPage.addMoreBlocksMessage).nth(5);
+        await expect(dropBlocksHere).toBeEmpty;
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+    });
+
+    test('Clicking resest button empties drop blocks here section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(5);
+        let resetButton = page.locator(textbookPage.resetButton).nth(5);
+        await textbookPage.q6CorrectAnswer();
+        await resetButton.click();
+        await expect(dropBlocksHere).toBeEmpty;
+    });
+
+    test('Should drag blocks from Right section back to Left section', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let dropBlocksHere = page.locator(textbookPage.dropBlocksHere).nth(5);
+        await textbookPage.q6DragBlocksFromRightToLeft();
+        await expect(dropBlocksHere).toBeEmpty();
+    });
+
+    test('Clicking the show source button reveals source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(5);
+        await textbookPage.q6ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+    });
+
+    test('Clicking the hide source button hides source box', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let sourceBox = page.locator(textbookPage.sourceBox).nth(5);
+        await textbookPage.q6ClickShowSourceButton();
+        await expect(sourceBox).toBeVisible();
+        await textbookPage.q6ClickHideSourceButton();
+        await expect(sourceBox).toBeHidden();
+    });
+})

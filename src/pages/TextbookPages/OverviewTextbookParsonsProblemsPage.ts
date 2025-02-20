@@ -22,9 +22,9 @@ checkButton = "//button[@class='btn btn-success']"
 resetButton = "//button[@class='btn btn-default']"
 showSourceButton = "//button[@class='btn reveal_button btn-default']"
 hideSourceButton = "//button[@class='btn btn-default reveal_button']"
-morningPretextShowButton = "//button[@id='ptx_morning_src_show']"
+morningShowPretextButton = "//button[@id='ptx_morning_src_show']"
 morningPretextSourceBox = "//div[@id='ptx_morning_src']"
-morningPretextHideButton = "//button[@id='ptx_morning_src_hide']"
+morningHidePretextButton = "//button[@id='ptx_morning_src_hide']"
 successMessage = "//div[@class='alert alert-info']"
 addMoreBlocksMessage = "//*[text()='Your answer is too short. Add more blocks.']"
 errorMessage = "//*[text()='alert alert-danger']"
@@ -95,29 +95,60 @@ async checkForParsonsProblems(){
 
 // Question 1 Drag and Drop Methods //
 
-async question1CorrectAnswer(){
+async q1CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
   await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
 }
 
-async question1IncorrectAnswer(){
+async q1IncorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
   await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
 }
 
-async question1IncompleteAnswer(){
+async q1IncompleteAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
   await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+}
+
+async q1DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
+  await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+  await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+  await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+  await expect(this.page.locator(this.dragFromHere).nth(0)).toBeEmpty
+  await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dragFromHere).nth(0));
+  await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dragFromHere).nth(0));
+  await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dragFromHere).nth(0));
+}
+
+async q1ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(0)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(0).click();
+}
+
+async q1ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(0)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(0).click();
+}
+
+async clickShowPretextButton(){
+  await expect(this.page.locator(this.morningShowPretextButton)).toBeVisible;
+  await this.page.locator(this.morningShowPretextButton).click();
+}
+
+async clickHidePretextButton(){
+  await expect(this.page.locator(this.morningHidePretextButton)).toBeVisible;
+  await this.page.locator(this.morningHidePretextButton).click();
 }
 
 // Question 2 Drag and Drop Methods //
 
-async question2CorrectAnswer(){
+async q2CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(1)).toBeEmpty;
   await this.page.locator(this.parsons2Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
   await this.page.locator(this.parsons2Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
@@ -126,7 +157,7 @@ async question2CorrectAnswer(){
   await this.page.locator(this.parsons2Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
 }
 
-async question2IncorrectAnswer(){
+async q2IncorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(1)).toBeEmpty;
   await this.page.locator(this.parsons2Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
   await this.page.locator(this.parsons2Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
@@ -135,17 +166,42 @@ async question2IncorrectAnswer(){
   await this.page.locator(this.parsons2Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
 }
 
-async question2IncompleteAnswer(){
+async q2IncompleteAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(1)).toBeEmpty;
   await this.page.locator(this.parsons2Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
   await this.page.locator(this.parsons2Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
   await this.page.locator(this.parsons2Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
   await this.page.locator(this.parsons2Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+}
+
+async q2DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(1)).toBeEmpty;
+  await this.page.locator(this.parsons2Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+  await this.page.locator(this.parsons2Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+  await this.page.locator(this.parsons2Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+  await this.page.locator(this.parsons2Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+  await this.page.locator(this.parsons2Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(1));
+  await expect(this.page.locator(this.dragFromHere).nth(1)).toBeEmpty
+  await this.page.locator(this.parsons2Block0).dragTo(this.page.locator(this.dragFromHere).nth(1));
+  await this.page.locator(this.parsons2Block1).dragTo(this.page.locator(this.dragFromHere).nth(1));
+  await this.page.locator(this.parsons2Block2).dragTo(this.page.locator(this.dragFromHere).nth(1));
+  await this.page.locator(this.parsons2Block3).dragTo(this.page.locator(this.dragFromHere).nth(1));
+  await this.page.locator(this.parsons2Block4).dragTo(this.page.locator(this.dragFromHere).nth(1));
+}
+
+async q2ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(1)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(1).click();
+}
+
+async q2ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(1)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(1).click();
 }
 
 // Question 3 Drag and Drop Methods //
 
-async question3CorrectAnswer(){
+async q3CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(2)).toBeEmpty;
   await this.page.locator(this.parsons3Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
   await this.page.locator(this.parsons3Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
@@ -155,7 +211,7 @@ async question3CorrectAnswer(){
   await this.page.locator(this.parsons3Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
 }
 
-async question3IncorrectAnswer(){
+async q3IncorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(2)).toBeEmpty;
   await this.page.locator(this.parsons3Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
   await this.page.locator(this.parsons3Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
@@ -166,7 +222,7 @@ async question3IncorrectAnswer(){
   await this.page.locator(this.parsons3Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
 }
 
-async question3IncompleteAnswer(){
+async q3IncompleteAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(2)).toBeEmpty;
   await this.page.locator(this.parsons3Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
   await this.page.locator(this.parsons3Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
@@ -174,9 +230,42 @@ async question3IncompleteAnswer(){
   await this.page.locator(this.parsons3Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
 }
 
+async q3DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(2)).toBeEmpty;
+  await this.page.locator(this.parsons3Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block3_Distractor).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block5).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await this.page.locator(this.parsons3Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(2));
+  await expect(this.page.locator(this.dragFromHere).nth(2)).toBeEmpty
+  await this.page.locator(this.parsons3Block0).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block1).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block2).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block3_Distractor).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block4).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block5).dragTo(this.page.locator(this.dragFromHere).nth(2));
+  await this.page.locator(this.parsons3Block6).dragTo(this.page.locator(this.dragFromHere).nth(2));
+}
+
+async q3ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(2)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(2).click();
+}
+
+async q3ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(2)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(2).click();
+}
+
+async q3ClickHelpButton(){
+  await expect(this.page.locator(this.parsons3HelpMeButton)).toBeVisible;
+  await this.page.locator(this.parsons3HelpMeButton).click();
+}
 // Question 4 Drag and Drop Methods //
 
-async question4CorrectAnswer(){
+async q4CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(3)).toBeEmpty;
   await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
   await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
@@ -186,7 +275,7 @@ async question4CorrectAnswer(){
   await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
 }
 
-async question4IncorrectAnswer(){
+async q4IncorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(3)).toBeEmpty;
   await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
   await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
@@ -197,7 +286,7 @@ async question4IncorrectAnswer(){
   await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
 }
 
-async question4IncompleteAnswer(){
+async q4IncompleteAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(3)).toBeEmpty;
   await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
   await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
@@ -206,11 +295,53 @@ async question4IncompleteAnswer(){
   await this.page.locator(this.parsons4Block5).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
 }
 
+async q4DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(3)).toBeEmpty;
+  await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block3_Distractor).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block5).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(3));
+  await expect(this.page.locator(this.dragFromHere).nth(3)).toBeEmpty
+  await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block2).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block3_Distractor).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block4).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block5).dragTo(this.page.locator(this.dragFromHere).nth(3));
+  await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dragFromHere).nth(3));
+}
+
+async q4ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(3)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(3).click();
+}
+
+async q4ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(3)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(3).click();
+}
+
 // Question 5 Drag and Drop Methods //
+
+async q5CorrectAnswer(){
+   let space0 = this.page.locator(this.dropBlocksHere).nth(4);
+   let space1 = this.page.locator(this.parsons5Block1);
+   let space2 = this.page.locator(this.parsons5Block2);
+  //await expect(this.page.locator(this.dropBlocksHere).nth(4)).toBeEmpty;
+  //await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  //await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  //await this.page.locator(this.parsons4Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  //await this.page.locator(this.parsons4Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  //await this.page.locator(this.parsons4Block5).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  //await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+}
 
 //Question 6 Drag and Drop Methods //
 
-async question6CorrectAnswer(){
+async q6CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(5)).toBeEmpty;
   await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
   await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
@@ -218,7 +349,7 @@ async question6CorrectAnswer(){
   await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
 }
 
-async question6IncorrectAnswer(){
+async q6IncorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(5)).toBeEmpty;
   await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
   await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
@@ -226,11 +357,34 @@ async question6IncorrectAnswer(){
   await this.page.locator(this.parsons6Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
 }
 
-async question6IncompleteAnswer(){
+async q6IncompleteAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(5)).toBeEmpty;
   await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
   await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
   await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+}
+
+async q6DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(5)).toBeEmpty;
+  await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+  await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+  await this.page.locator(this.parsons6Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+  await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+  await expect(this.page.locator(this.dragFromHere).nth(5)).toBeEmpty
+  await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dragFromHere).nth(5));
+  await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dragFromHere).nth(5));
+  await this.page.locator(this.parsons6Block2).dragTo(this.page.locator(this.dragFromHere).nth(5));
+  await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+}
+
+async q6ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(5)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(5).click();
+}
+
+async q6ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(5)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(5).click();
 }
 }
 
