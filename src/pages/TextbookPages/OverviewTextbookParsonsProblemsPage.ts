@@ -387,4 +387,3 @@ async q6ClickHideSourceButton(){
   await this.page.locator(this.hideSourceButton).nth(5).click();
 }
 }
-
