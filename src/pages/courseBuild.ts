@@ -6,21 +6,28 @@ export class CourseBuildPage {
   
   page: Page;
 
-  // Locators for the course creation form
+// Locators for the course creation form
+
   private institution = '#institution';
   private state = '#state';
   private courseLevel = '#courselevel';
-  private courseTypeOverview = 'input[name="coursetype"][value="overview"]';
-  private projectNameInput = '#projectname';
-  private allowPairsCheckbox = '#allowpairs';
+  private courseBookOverview = 'input[name="courseBook"][value="overview"]';
+  private projectNameInput = '#randomCourse';
+  private logInRequirementsCheckbox = '#loginreq';
+  private makeMeInstructorCheckbox = '#instructor';
   private startDateInput = '#startdate';
   private submitButton = 'input.btn.btn-default';
   private courseTitleHeader = 'h1';
+
+  //admin menu buttons
+  classAdministrationButton = ('#v-pills-profile-tab');
+  newCourseButton = 'button.list-group-item[type="submit"]';
 
   // Constructor to initialize the page
   constructor(page: Page) {
     this.page = page;
   }
+
 
   // New function to set institution
   async setInstitution(institution: string) {
@@ -39,18 +46,19 @@ export class CourseBuildPage {
 
   // New function to set course type to "overview"
   async setCourseType() {
-    await this.page.locator(this.courseTypeOverview).click();
+    await this.page.locator(this.courseBookOverview).click();
   }
 
-  // New function to set project name
+  //Function to build a random course
+
+
+
+
+  // New function to set a random course name 
   async setProjectName(projectName: string) {
     await this.page.locator(this.projectNameInput).fill(projectName);
   }
 
-  // New function to click allow pairs checkbox
-  async toggleAllowPairs() {
-    await this.page.locator(this.allowPairsCheckbox).click();
-  }
 
   // New function to set the start date
   async setStartDate(date: string) {
