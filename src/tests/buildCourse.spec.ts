@@ -5,19 +5,26 @@ import { CourseBuildPage } from '../pages/courseBuild';
 import { generateUniqueCourseName } from '../utils/testRandom';
 import { Course } from '../data/course';
 
-test.beforeEach(async ({ page }) => {
+// Given - The User-instructor is on the Admin Dashboard Navigation page
+  test.beforeEach(async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.navigateToLogin();
     await loginPage.login(
-        testData.professorE.username,
-        testData.professorE.password
-    );
+    testData.professorTorres.username,
+    testData.professorTorres.password);
     await expect(loginPage.page).toHaveURL("/ns/course/index");
-
-    // Navigate to course creation page
-    await page.locator('a.nav-link[href="/runestone/designer/index"]').click();
+    await page.click('#v-pills-profile-tab');
+    await page.waitForTimeout(2000);
     await page.waitForLoadState('domcontentloaded');
-});
+    await page.waitForSelector('button.list-group-item[type="submit"]');
+    const newCourseButton = page.locator('button.list-group-item[type="submit"]');
+    await expect(newCourseButton).toHaveText('New Course');
+    await page.click('button.list-group-item[type="submit"]');
+   
+
+  });
+
+  //When - The user/instructor clicks on the “New Course”
 
 test('should create a new course', async ({ page }) => {
     const courseBuildPage = new CourseBuildPage(page);
@@ -25,16 +32,16 @@ test('should create a new course', async ({ page }) => {
     newCourse = newCourse.getRandomCourseName();
 
     // Step 1: Set institution
-    await courseBuildPage.setInstitution('Professor Elia');
-    await expect(page.locator('#institution')).toHaveValue('Professor Elia');
+    await courseBuildPage.setInstitution('TripleTen');
+    await expect(page.locator('#institution')).toHaveValue('TripleTen');
 
     // Step 2: Set state
     await courseBuildPage.setState('CA');
     await expect(page.locator('#state')).toHaveValue('CA');
 
     // Step 3: Set course level
-    await courseBuildPage.setCourseLevel('high');
-    await expect(page.locator('#courselevel')).toHaveValue('high');
+    await courseBuildPage.setCourseLevel('Graduate');
+    await expect(page.locator('#courselevel')).toHaveValue('Graduate');
 
     // Step 4: Set course type
     await courseBuildPage.setCourseType();
