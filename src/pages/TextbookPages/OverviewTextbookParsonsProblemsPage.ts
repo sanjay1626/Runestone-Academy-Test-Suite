@@ -23,7 +23,7 @@ resetButton = "//button[@class='btn btn-default']"
 showSourceButton = "//button[@class='btn reveal_button btn-default']"
 hideSourceButton = "//button[@class='btn btn-default reveal_button']"
 morningShowPretextButton = "//button[@id='ptx_morning_src_show']"
-morningPretextSourceBox = "//div[@id='ptx_morning_src']"
+morningPretextSourceBox = "//div[@class='highlight-xml notranslate']"
 morningHidePretextButton = "//button[@id='ptx_morning_src_hide']"
 successMessage = "//div[@class='alert alert-info']"
 addMoreBlocksMessage = "//*[text()='Your answer is too short. Add more blocks.']"
@@ -58,13 +58,15 @@ parsons4Block4 = "//div[@id='parsons-4-block-4']"
 parsons4Block5 = "//div[@id='parsons-4-block-5']"
 parsons4Block6 = "//div[@id='parsons-4-block-6']"
 // Java_Countdown_Paired2 Parsons Selectors //
-parsons5Block0 = "//div[@id='parsons-5-block-0']"
+parsons5DropBlocksHere = "//div[@id='parsons-5-answer']"
+parsons5Block0_Distractor = "//div[@id='parsons-5-block-0']"
 parsons5Block1 = "//div[@id='parsons-5-block-1']"
 parsons5Block2 = "//div[@id='parsons-5-block-2']"
-parsons5Block3_Distractor = "//div[@id='parsons-5-block-3']"
+parsons5Block3 = "//div[@id='parsons-5-block-3']"
 parsons5Block4 = "//div[@id='parsons-5-block-4']"
 parsons5Block5 = "//div[@id='parsons-5-block-5']"
 parsons5Block6 = "//div[@id='parsons-5-block-6']"
+
 // Simple_Dag Parsons Selectors //
 parsons6Block0 = "//div[@id='parsons-6-block-0']"
 parsons6Block1 = "//div[@id='parsons-6-block-1']"
@@ -327,16 +329,21 @@ async q4ClickHideSourceButton(){
 // Question 5 Drag and Drop Methods //
 
 async q5CorrectAnswer(){
-   let space0 = this.page.locator(this.dropBlocksHere).nth(4);
-   let space1 = this.page.locator(this.parsons5Block1);
-   let space2 = this.page.locator(this.parsons5Block2);
-  //await expect(this.page.locator(this.dropBlocksHere).nth(4)).toBeEmpty;
-  //await this.page.locator(this.parsons4Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
-  //await this.page.locator(this.parsons4Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
-  //await this.page.locator(this.parsons4Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
-  //await this.page.locator(this.parsons4Block4).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
-  //await this.page.locator(this.parsons4Block5).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
-  //await this.page.locator(this.parsons4Block6).dragTo(this.page.locator(this.dropBlocksHere).nth(4));
+  // Change the blocks to @class=Block
+  //const target = this.page.locator(this.parsons5DropBlocksHere);
+  //await expect(target).toBeVisible();
+  //const dragBlockToTarget = async (sourceLocator: string, offsetX: number, offsetY: number) => {
+  //const source = this.page.locator(sourceLocator);
+  //await source.dragTo(target, { sourcePosition: { x: offsetX, y: offsetY } });
+  //await expect(target).toBeVisible();
+  //};
+  const target = this.page.locator(this.parsons5DropBlocksHere);
+  await dragBlockToTarget(this.parsons5Block1, 0, 0);
+  await dragBlockToTarget(this.parsons5Block2, 30, 60.504);
+  await dragBlockToTarget(this.parsons5Block3, 60, 121.008);
+  await dragBlockToTarget(this.parsons5Block4, 90, 163.836);
+  await dragBlockToTarget(this.parsons5Block5, 30, 206.664);
+  await dragBlockToTarget(this.parsons5Block6, 0, 249.492);
 }
 
 //Question 6 Drag and Drop Methods //
