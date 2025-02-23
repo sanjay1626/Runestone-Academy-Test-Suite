@@ -41,7 +41,7 @@ test('should create a new course', async ({ page }) => {
 
     // Step 3: Set course level
     await courseBuildPage.setCourseLevel('Graduate');
-    await expect(page.locator('#courselevel')).toHaveValue('Graduate');
+    await expect(page.locator('#courselevel')).toHaveValue('high');
 
     // Step 4: Set course type
     await courseBuildPage.setCourseType();

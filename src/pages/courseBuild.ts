@@ -28,52 +28,22 @@ export class CourseBuildPage {
     this.page = page;
   }
 
+  async completeSignUpForm(course: Course){
+    // Completes the signup form with information from the passed user object and clicks Sign Up
+    // Does NOT poll to see result, as this will be handled by the test (testing for success or error message)
 
-  // New function to set institution
-  async setInstitution(institution: string) {
-    await this.page.locator(this.institution).fill(institution);
-  }
-
-  // New function to set state
-  async setState(state: string) {
-    await this.page.locator(this.state).selectOption({ value: state });
-  }
-
-  // New function to set course level
-  async setCourseLevel(level: string) {
-    await this.page.locator(this.courseLevel).selectOption({ value: level });
-  }
-
-  // New function to set course type to "overview"
-  async setCourseType() {
-    await this.page.locator(this.courseBookOverview).click();
-  }
-
-  //Function to build a random course
-
-
-
-
-  // New function to set a random course name 
-  async setProjectName(projectName: string) {
-    await this.page.locator(this.projectNameInput).fill(projectName);
-  }
-
-
-  // New function to set the start date
-  async setStartDate(date: string) {
-    await this.page.locator(this.startDateInput).click();
-    await this.page.locator(`td.day[data-date="${date}"]`).waitFor({ state: 'visible' });
-    await this.page.locator(`td.day[data-date="${date}"]`).click();
-  }
-
-  // New function to submit the form
-  async submitForm() {
+    await this.page.locator(this.institution).fill(course.institution);
+    await this.page.locator(this.state).fill(course.state);
+    await this.page.locator(this.courseLevel).fill(course.courseLevel);
+    await this.page.locator(this.courseBookOverview).fill(course.courseBookType);
+    await this.page.locator(this.projectNameInput).fill(course.courseName);
+    await this.page.locator(this.logInRequirementsCheckbox).click();
+    await this.page.locator(this.makeMeInstructorCheckbox).click();
+    await this.page.locator(this.startDateInput).fill(course.startDate);
     await this.page.locator(this.submitButton).click();
-  }
-
-  // New function to verify the course title in the header
-  async verifyCourseTitle(expectedTitle: string) {
-    await expect(this.page.locator(this.courseTitleHeader)).toHaveText(expectedTitle);
-  }
-}
+  
+   
+    }}
+  
+    
+  
