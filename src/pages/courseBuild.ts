@@ -11,7 +11,7 @@ export class CourseBuildPage {
   private institution = '#institution';
   private state = '#state';
   private courseLevel = '#courselevel';
-  private courseBookOverview = 'input[name="courseBook"][value="overview"]';
+  private courseBookOverview = 'input[type="radio"][name="coursetype"][value="overview"]';
   private projectNameInput = '#randomCourse';
   private logInRequirementsCheckbox = '#loginreq';
   private makeMeInstructorCheckbox = '#instructor';
@@ -28,14 +28,15 @@ export class CourseBuildPage {
     this.page = page;
   }
 
-  async completeSignUpForm(course: Course){
+
+  async completeBuildCourseForm(course: Course){
     // Completes the signup form with information from the passed user object and clicks Sign Up
     // Does NOT poll to see result, as this will be handled by the test (testing for success or error message)
 
     await this.page.locator(this.institution).fill(course.institution);
-    await this.page.locator(this.state).fill(course.state);
-    await this.page.locator(this.courseLevel).fill(course.courseLevel);
-    await this.page.locator(this.courseBookOverview).fill(course.courseBookType);
+    await this.page.locator(this.state).selectOption(course.state);
+    await this.page.locator(this.courseLevel).selectOption(course.courseLevel);
+    await this.page.locator(this.courseBookOverview).click();
     await this.page.locator(this.projectNameInput).fill(course.courseName);
     await this.page.locator(this.logInRequirementsCheckbox).click();
     await this.page.locator(this.makeMeInstructorCheckbox).click();
@@ -43,7 +44,8 @@ export class CourseBuildPage {
     await this.page.locator(this.submitButton).click();
   
    
-    }}
+    }
+  }
   
     
   
