@@ -23,70 +23,72 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
   sectionNumber = '//span[@class="section-number"]';
 
 page1Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[1]/a";
-page2Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[2]/a";
+page2Button = "#pageNums";
 page3Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[3]/a";
 page4Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[4]/a";
 page5Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[5]/a";
 page6Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[6]/a";
 page7Button = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[2]/ul/li[7]/a";
 
-nextButton = "//input[@id='next']";
-prevButton = "/html/body/div[3]/section/div[1]/div/div[3]/div[1]/ul[1]/li[1]/button"
-timerDisplay = "//output[@id='timed1-output]";
-startButton = "//input[@id='start']";
-pauseButton = "//input[@id='pause']";
-resumeButton = "//input[@id='pause']";
-showSourceButton = "//input[@id='timed1_src_show']";
-sourceAnswerBlock = "/html/body/div[3]/section/div[2]/div/div/div/pre"
-hideSourceButton = "//input[@id='timed1_src_hide']";
-flagQuestionButton = "//input[@id='flag']";
-unflagQuestionButton = "//input[@id='flag']";
-resetButton = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[3]/button[2]"
-markAsCompletedButton = "//input[@id='completionButton']";
-previousSectionButton = "//a[@href='shortanswer.html']";
-nextSectionButton = "//a[@href='../Visualizers/toctree.html']";
+nextButton = "#next";
+prevButton = "#timed_Test > div:nth-child(1) > ul:nth-child(1) > li:nth-child(1) > button:nth-child(1)";
+timerDisplay = "#timed1-output";
+startButton = "#start";
+pauseButton = "#pause";
+resumeButton = "#pause";
+showSourceButton = "#timed1_src_show";
+sourceAnswerBlock = ".highlight > pre:nth-child(1)";
+hideSourceButton = "#timed1_src_hide";
+flagQuestionButton = "#flag";
+unflagQuestionButton = "#flag";
+resetButton = "button.drag-button:nth-child(2)";
+finishExamButton = "#finish";
+markAsCompletedButton = "#completionButton";
+previousSectionButton = "#relations-prev > a:nth-child(1)";
+nextSectionButton = "#relations-next > a:nth-child(1)";
 
 //Question 1
-q1OptionA = "//input[@id='questiontimed1_1_opt_0']";
-q1OptionB = "//input[@id='questiontimed1_1_opt_1']";
-q1OptionC = "//input[@id='questiontimed1_1_opt_2']";
-q1OptionD = "//input[@id='questiontimed1_1_opt_3']";
-q1OptionE = "//input[@id='questiontimed1_1_opt_4']"
-q1Feedback = "//div[@id='question1_1_feedback']";
+q1OptionA = "#questiontimed1_1_opt_0";
+q1OptionB = "#questiontimed1_1_opt_1";
+q1OptionC = "#questiontimed1_1_opt_2";
+q1OptionD = "#questiontimed1_1_opt_3";
+q1OptionE = "#questiontimed1_1_opt_4";
+q1Feedback = "#question1_1_feedback";
 
 //Question 2
-correctCell1 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/table/thead/tr/th[1]";
-correctCell2 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/table/thead/tr/th[4]";
-correctCell3 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/table/tbody/tr[1]/td[3]";
-correctCell4 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/table/tbody/tr[1]/td[4]";
+correctCell1 = "th.head:nth-child(1)";
+correctCell2 = "th.head:nth-child(4)";
+correctCell3 = "td.clickable:nth-child(3)";
+correctCell4 = "td.clickable:nth-child(4)";
 
 //Question 3
-q3DragToAnswerABlock = "//input[@id='dnd2dnd2_drag1']";
-q3DragToAnswerBBlock = "//input[@id='dnd2dnd2_drag2']";
-q3DragToAnswerCBlock = "//input[@id='dnd2dnd2_drag3']";
-q3AnswerADrop = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/div[2]/span[1]";
-q3AnswerBDrop = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/div[2]/span[2]";
-q3AnswerCDrop = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[2]/div[2]/span[3]";
+q3DragToAnswerABlock = "#dnd2dnd2_drag1";
+q3DragToAnswerBBlock = "#dnd2dnd2_drag2";
+q3DragToAnswerCBlock = "#dnd2dnd2_drag3";
+q3AnswerADrop = "span.draggable-drop:nth-child(1)";
+q3AnswerBDrop = "span.draggable-drop:nth-child(2)";
+q3AnswerCDrop = "span.draggable-drop:nth-child(3)";
 
 //Question 4
-q4TextField1 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[1]/p/input[1]";
-q4TextField2 = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[1]/p/input[2]";
+q4TextField1 = "input.form:nth-child(1)";
+q4TextField2 = "input.form:nth-child(2)";
 
 //Question 5
-q5GetUpBlock = "//input[@id='parsons-1-block-0']";
-q5EatBreakfastBlock = "//input[@id='parsons-1-block-1']";
-q5BrushYourTeethBlock = "//input[@id='parsons-1-block-2']";
-q5AnswerRegion = "//input[@id='parsons-1-answerRegion']";
+q5GetUpBlock = "#parsons-1-block-0";
+q5EatBreakfastBlock = "#parsons-1-block-1";
+q5BrushYourTeethBlock = "#parsons-1-block-0";
+q5AnswerRegion = "#parsons-1-answer";
 
 //Question 6
-q6CodeBlock = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div[1]/div[3]/div";
-q6UISlider = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[2]/div/div/a";
-q6runButton = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[2]/button"
+q6CodeBlock = "div.ac_code_div:nth-child(3) > div:nth-child(1) > div:nth-child(6) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1)";
+q6UISlider = "#timedactive > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > a:nth-child(1)";
+q6runButton = "#timedactive > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)";
 
 //Question7
-q7CodeBlock = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[3]/div";
-q7ShowCodeLens = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[2]/button[3]";
-q7uiSlider = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[2]/div/div/a";
-q7runButton = "/html/body/div[3]/section/div[1]/div/div[3]/div[3]/div/div/div[2]/button[1]";
+q7CodeBlock = "div.ac_code_div:nth-child(3) > div:nth-child(1)";
+q7ShowCodeLens = "button.ac_opt:nth-child(4)";
+q7HideCodeLens = "button.ac_opt:nth-child(4)";
+q7uiSlider = "#timedactex > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > a:nth-child(1)";
+q7runButton = "#timedactex > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)";
 
 }
