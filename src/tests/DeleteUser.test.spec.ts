@@ -3,7 +3,6 @@ import { LoginPage } from '../pages/loginPage';
 import { UserProfilePage } from '../pages/UserProfilePage';
 import {test,expect } from '@playwright/test';
 import { User } from '../data/user';
-import { BasePage } from '../pages/BasePage';
 
 test.describe('Delete User Test', () => {
 
@@ -24,10 +23,13 @@ test.describe('Delete User Test', () => {
 
       // Fill out the profile form - prepopulated
 
-      // Step 5: Delete the user using the new delete user method
+      // Step 5: Delete the user
       await page.locator('#delacct').click(); // click the delete checkbox
+      const userProfilePage = new UserProfilePage(page);
+      await userProfilePage.clickOKOnDialog(); // wait for the dialogue box
       await page.locator('input.btn-primary').click(); // click the delete button
-      
+
+      // Step 6: Confirm the user is deleted and the invalid login message is shown
 
       /* Create/use a `LoginPage` object and try to log in using the `user.username` and `user.password` from the user object 
        And verify that the invalid login message displays */
