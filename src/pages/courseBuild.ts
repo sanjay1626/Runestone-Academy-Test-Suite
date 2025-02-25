@@ -12,9 +12,9 @@ export class CourseBuildPage {
   private state = '#state';
   private courseLevel = '#courselevel';
   private courseBookOverview = 'input[type="radio"][name="coursetype"][value="overview"]';
-  private projectNameInput = '#randomCourse';
-  private logInRequirementsCheckbox = '#loginreq';
-  private makeMeInstructorCheckbox = '#instructor';
+  private projectNameInput = '#projectname';
+  private logInRequirementsCheckbox = 'input[type="checkbox"][name="instructor"][value="yes"]';
+  private makeMeInstructorCheckbox = 'input[type="checkbox"][name="instructor"][value="yes"]';
   private startDateInput = '#startdate';
   private submitButton = 'input.btn.btn-default';
   private courseTitleHeader = 'h1';
@@ -42,8 +42,6 @@ export class CourseBuildPage {
     await this.page.locator(this.makeMeInstructorCheckbox).click();
     await this.page.locator(this.startDateInput).fill(course.startDate);
     await this.page.locator(this.submitButton).click();
-  
-   
     }
   }
   

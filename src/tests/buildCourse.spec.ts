@@ -24,13 +24,16 @@ import { Course } from '../data/course';
 
   });
 
-  //When - The user/instructor clicks on the “New Course”
+ //When - The user/instructor clicks on the “New Course” button
+ 
 
-test('should create a new course', async ({ page }) => {
+test('should create a new course with a random name', async ({ page }) => {
     const courseBuildPage = new CourseBuildPage(page);
     let newCourse = new Course();
     newCourse = newCourse.getRandomCourseName(); 
+
     await courseBuildPage.completeBuildCourseForm(newCourse);
     await expect(page.getByText("Congratulations")).toBeVisible();
+//User should successfully create a random course once all the parameters for 'Build A Custom Course' form are filled out. 
 
 });
