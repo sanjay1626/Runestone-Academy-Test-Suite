@@ -19,22 +19,18 @@ test.describe('Delete User Test', () => {
       await signupPage.completeSignUpForm(user);
       
       // Step 4: Go to the user profile page
-      await page.goto('/runestone/default/user/profile');
-
-      // Fill out the profile form - prepopulated
+      await page.goto('/runestone/default/user/profile'); // the profile form is prepopulated
 
       // Step 5: Delete the user
-      await page.locator('#delacct').click(); // click the delete checkbox
       const userProfilePage = new UserProfilePage(page);
-      await userProfilePage.clickOKOnDialog(); // wait for the dialogue box
-      await page.locator('input.btn-primary').click(); // click the delete button
+      await userProfilePage.deleteUser(); // click the delete user button
 
       // Step 6: Confirm the user is deleted and the invalid login message is shown
-
-      /* Create/use a `LoginPage` object and try to log in using the `user.username` and `user.password` from the user object 
-       And verify that the invalid login message displays */
+      const loginPage = new LoginPage(page);
+      await loginPage.performLogin(user.username, user.password); // login as the deleted user
+      const invalidLoginText = await loginPage.getErrorMessage(); // confirm the message matches 'Invalid login'
+      console.log(invalidLoginText);
+      expect(invalidLoginText).toContain('Invalid login');
     });
-
-
 
 });
