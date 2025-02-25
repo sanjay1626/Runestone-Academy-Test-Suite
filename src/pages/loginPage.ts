@@ -27,12 +27,20 @@ export class LoginPage {
     await this.page.fill(this.passwordInput, password);
     await this.page.click(this.loginButton);
   }
+  async performLogin(username: string, password: string) {
+    await this.navigateToLogin();   
+    await this.page.fill(this.usernameInput, username);
+    await this.page.fill(this.passwordInput, password);
+    await this.page.click(this.loginButton);
+  }
 // new code for signoutTest, below delete if fubar
   async login2(username: string, password: string) {
     await this.page.fill(this.usernameInput, username);
     await this.page.fill(this.passwordInput, password);
     await this.page.click(this.loginButton);
   }
+
+
   
 /*//ATTEMPT AT TEACHER LOGIN NIGHTMARE
   async login3(username: string, password: string) {
