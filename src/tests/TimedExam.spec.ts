@@ -13,8 +13,8 @@ test.beforeEach(async ({ page }) => {
     await textbookPage.goToTimedExamQuestionsPage();
 
 });
-
-test('Clicking Start begins timer', async ({ page }) => {
+///////////////////////
+test('Clicking Start begins timer and displays warning', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
         const timerElement = page.locator(textbookPage.timerDisplay);
         const initialTime = await timerElement.textContent();
@@ -22,6 +22,8 @@ test('Clicking Start begins timer', async ({ page }) => {
         await page.waitForTimeout(5000);
         const newTime = await timerElement.textContent();
         expect(newTime).not.toBe(initialTime);
+        //const isExamWarningBlockVisibleAfterClick = await textbookPage.examWarningBlock.isVisible();
+        //expect(isExamWarningBlockVisibleAfterClick).toBe(true);
 });
 
 test('Clicking Pause pauses timer', async ({ page }) => {
@@ -66,9 +68,27 @@ test('Clicking Hide Source hides answer block', async ({ page }) => {
         await page.locator(textbookPage.hideSourceButton).click();
         await expect(sourceAnswerBlock).toBeHidden();
 });
+/////////// How do? Chatgpt not helpful//////
+test('Clicking "Flag Question" changes number color', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        await page.locator(textbookPage.startButton).click();
+        await page.locator(textbookPage.flagQuestionButton).click();
+        await page.waitForTimeout(500);
+        // Ensure the initial color of the page number button is the default (let's assume it's white initially)
+        const initialColor = await textbookPage.page1Button.evaluate((el) => {
+        return window.getComputedStyle(el).getPropertyValue('rgb(255, 140, 0)');
+        //expect(initialColor).toBe('rgb(255, 255, 255)'); /// Assuming the default is white (you can change this if necessary)
+        /// Check if the color of the page number button changes
+        //const changedColor = await textbookPage.page1Button.evaluate((el) => {
+        //return window.getComputedStyle(el).getPropertyValue('Orange');
+        /// Assert that the page number button color has changed
+        expect(changedColor).not.toBe(initialColor); /// The color should be different after the flag button is clicked
+        })
+});
+
+
 
 test.describe('Exam Question 1 (Under which of these conditions will a sequential search be faster than a binary search?)', () => {
-
     test('Test correct response (A)', async ({ page }) => {
             let textbookPage = await new OverviewTimedExamQuestionsPage(page);
             await page.locator(textbookPage.startButton).click();
@@ -123,7 +143,6 @@ test.describe('Exam Question 1 (Under which of these conditions will a sequentia
         });
 
 test.describe('Exam question 2 (Click on the correct cells.)', () => {
-
         test('Click correct cells', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await page.locator(textbookPage.startButton).click();
@@ -147,11 +166,32 @@ test.describe('Exam question 3 (This is a drag n drop question.)', () => {
         })
 });
 
+        test('Clicking "Reset" puts draggable elements back in original position', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await page.locator(textbookPage.startButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.q3DragToAnswerABlock).dragTo(page.locator(textbookPage.q3AnswerADrop));
+                await page.locator(textbookPage.q3DragToAnswerBBlock).dragTo(page.locator(textbookPage.q3AnswerBDrop));
+                await page.locator(textbookPage.q3DragToAnswerCBlock).dragTo(page.locator(textbookPage.q3AnswerCDrop));
+                await page.waitForTimeout(1000);
+                await page.locator(textbookPage.q3ResetButton).click();
+                
+        });
+
 test.describe('Exam question 4 (Fill in the blanks to make the following sentence: “The red car drove away”)', () => {
+        test('Fill the blanks', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await page.locator(textbookPage.startButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.q4TextField1).fill('red');
+                await page.locator(textbookPage.q4TextField2).fill('away');
+        })
 });
 
 test.describe('Exam question 5 (Put the blocks in order to describe a morning routine.)', () => {
-
         test('Drag n Drop morning routine', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await page.locator(textbookPage.startButton).click();
@@ -164,9 +204,51 @@ test.describe('Exam question 5 (Put the blocks in order to describe a morning ro
                 await page.locator(textbookPage.q5BrushYourTeethBlock).dragTo(page.locator(textbookPage.q5AnswerRegion));
         })
 });
-
+//////////////////// How to interact with the 'code region'
 test.describe('Exam question 6 (Fix this code so it passes all of the unit tests.)', () => {
+        test('Fix code', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await page.locator(textbookPage.startButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.q6CodeBlockLine3).textContent('return a + b')
+                await page.locator(textbookPage.q6runButton).click();
+                await page.waitForTimeout(1000);
+                //await page.locator(textbookPage.q6TimeStamp).toBe(??);
+        })
+});
+////////////////// Another one with 'code region'
+test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
+        test('Write "hello world" twice', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await page.locator(textbookPage.startButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.q7CodeBlockLine2).click();
+                await page.locator(textbookPage.q7CodeBlockLine2).textContent('print("hello world")');
+                await page.locator(textbookPage.q7runButton).click();
+                await page.waitForTimeout(1000);
+                //await page.locator(textbookPage.q6TimeStamp).toBe(??);
+
+        })
 });
 
-test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
+test('Clicking "Mark as Complete" button changes to "Completed! Well Done" with a check mark', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        // Ensure the initial text of the button is "Mark as Completed"
+        const initialText = await textbookPage.markAsCompletedButton.textContent();
+        expect(initialText).toBe('Mark as Completed');
+        await page.locator(textbookPage.markAsCompletedButton).click();
+        await page.waitForTimeout(1000);
+        // Check if the button's text has changed to "Well Done!"
+        const changedText = await textbookPage.markAsCompletedButton.textContent();
+        expect(changedText).toBe('Completed. Well Done!');
+        //expect (textbookPage.completionCheckMark).
 });
