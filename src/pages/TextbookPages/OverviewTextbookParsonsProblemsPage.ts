@@ -25,22 +25,24 @@ hideSourceButton = "//button[@class='btn btn-default reveal_button']"
 morningShowPretextButton = "//button[@id='ptx_morning_src_show']"
 morningPretextSourceBox = "//div[@class='highlight-xml notranslate']"
 morningHidePretextButton = "//button[@id='ptx_morning_src_hide']"
-successMessage = "//div[@class='alert alert-info']"
 addMoreBlocksMessage = "//*[text()='Your answer is too short. Add more blocks.']"
-errorMessage = "//*[text()='alert alert-danger']"
+errorMessage = "//div[@class='alert alert-danger']"
 sourceBox = "//div[@class='highlight']"
 // Morning Parsons Selectors //
-parsons1Block0 = "//div[@id='parsons-1-block-0']"
-parsons1Block1 = "//div[@id='parsons-1-block-1']"
-parsons1Block2 = "//div[@id='parsons-1-block-2']"
+q1SuccessMessage = '#parsons-1-message'
+parsons1Block0 = "'div#parsons-1-block-0.block'"
+parsons1Block1 = "'div#parsons-1-block-1.block'"
+parsons1Block2 = "'div#parsons-1-block-2.block'"
 sourceModalBox = "//div[@id='morning_src']"
 // Per_Person_Cost Parsons Selectors //
-parsons2Block0 = "//div[@id='parsons-2-block-0']"
-parsons2Block1 = "//div[@id='parsons-2-block-1']"
-parsons2Block2 = "//div[@id='parsons-2-block-2']"
-parsons2Block3 = "//div[@id='parsons-2-block-3']"
-parsons2Block4 = "//div[@id='parsons-2-block-4']"
+q2SuccessMessage = '#parsons-2-message'
+parsons2Block0 = "'div#parsons-2-block-0.block'"
+parsons2Block1 = "'div#parsons-2-block-1.block'"
+parsons2Block2 = "'div#parsons-2-block-2.block'"
+parsons2Block3 = "'div#parsons-2-block-3.block'"
+parsons2Block4 = "'div#parsons-2-block-4.block'"
 // Java_Countdown Parsons Selectors //
+q3SuccessMessage = '#parsons-3-message'
 parsons3Block0 = "//div[@id='parsons-3-block-0']"
 parsons3Block1 = "//div[@id='parsons-3-block-1']"
 parsons3Block2 = "//div[@id='parsons-3-block-2']"
@@ -50,6 +52,7 @@ parsons3Block5 = "//div[@id='parsons-3-block-5']"
 parsons3Block6 = "//div[@id='parsons-3-block-6']"
 parsons3HelpMeButton = "//button[@id='parsons-3-help']"
 // Java_Countdown_Paired Parsons Selectors //
+q4SuccessMessage = '#parsons-4-message'
 parsons4Block0 = "//div[@id='parsons-4-block-0']"
 parsons4Block1 = "//div[@id='parsons-4-block-1']"
 parsons4Block2 = "//div[@id='parsons-4-block-2']"
@@ -58,7 +61,8 @@ parsons4Block4 = "//div[@id='parsons-4-block-4']"
 parsons4Block5 = "//div[@id='parsons-4-block-5']"
 parsons4Block6 = "//div[@id='parsons-4-block-6']"
 // Java_Countdown_Paired2 Parsons Selectors //
-parsons5DropBlocksHere = "//div[@id='parsons-5-answer']"
+q5SuccessMessage = '#parsons-5-message'
+parsons5DropBlocksHere = "//div[@class='answer3']"
 parsons5Block0_Distractor = "//div[@id='parsons-5-block-0']"
 parsons5Block1 = "//div[@id='parsons-5-block-1']"
 parsons5Block2 = "//div[@id='parsons-5-block-2']"
@@ -68,6 +72,7 @@ parsons5Block5 = "//div[@id='parsons-5-block-5']"
 parsons5Block6 = "//div[@id='parsons-5-block-6']"
 
 // Simple_Dag Parsons Selectors //
+q6SuccessMessage = '#parsons-6-message'
 parsons6Block0 = "//div[@id='parsons-6-block-0']"
 parsons6Block1 = "//div[@id='parsons-6-block-1']"
 parsons6Block2 = "//div[@id='parsons-6-block-2']"
@@ -100,8 +105,8 @@ async checkForParsonsProblems(){
 async q1CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
   await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
-  await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+  await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
 }
 
 async q1IncorrectAnswer(){
@@ -329,22 +334,58 @@ async q4ClickHideSourceButton(){
 // Question 5 Drag and Drop Methods //
 
 async q5CorrectAnswer(){
-  // Change the blocks to @class=Block
-  //const target = this.page.locator(this.parsons5DropBlocksHere);
-  //await expect(target).toBeVisible();
-  //const dragBlockToTarget = async (sourceLocator: string, offsetX: number, offsetY: number) => {
-  //const source = this.page.locator(sourceLocator);
-  //await source.dragTo(target, { sourcePosition: { x: offsetX, y: offsetY } });
-  //await expect(target).toBeVisible();
-  //};
-  const target = this.page.locator(this.parsons5DropBlocksHere);
-  await dragBlockToTarget(this.parsons5Block1, 0, 0);
-  await dragBlockToTarget(this.parsons5Block2, 30, 60.504);
-  await dragBlockToTarget(this.parsons5Block3, 60, 121.008);
-  await dragBlockToTarget(this.parsons5Block4, 90, 163.836);
-  await dragBlockToTarget(this.parsons5Block5, 30, 206.664);
-  await dragBlockToTarget(this.parsons5Block6, 0, 249.492);
+   await this.page.locator(this.parsons5Block1).dragTo(this.page.locator(this.parsons5DropBlocksHere),  {targetPosition: { x: 0, y: 350 }});
+   await this.page.locator(this.parsons5Block2).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+   await this.page.locator(this.parsons5Block3).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 208, y: 350 }});
+   await this.page.locator(this.parsons5Block4).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 238, y: 350 }});
+   await this.page.locator(this.parsons5Block5).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+   await this.page.locator(this.parsons5Block6).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 0, y: 350 }});
 }
+
+async q5IncorrectAnswer(){
+  await this.page.locator(this.parsons5Block0_Distractor).dragTo(this.page.locator(this.parsons5DropBlocksHere),  {targetPosition: { x: 0, y: 350 }});
+  await this.page.locator(this.parsons5Block2).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+  await this.page.locator(this.parsons5Block3).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 208, y: 350 }});
+  await this.page.locator(this.parsons5Block4).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 238, y: 350 }});
+  await this.page.locator(this.parsons5Block5).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+  await this.page.locator(this.parsons5Block6).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 0, y: 350 }});
+}
+
+async q5IncompleteAnswer(){
+  await this.page.locator(this.parsons5Block1).dragTo(this.page.locator(this.parsons5DropBlocksHere),  {targetPosition: { x: 0, y: 350 }});
+  await this.page.locator(this.parsons5Block2).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+  await this.page.locator(this.parsons5Block3).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 208, y: 350 }});
+  await this.page.locator(this.parsons5Block4).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 238, y: 350 }});
+  await this.page.locator(this.parsons5Block5).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+}
+
+async q5DragBlocksFromRightToLeft(){
+  await expect(this.page.locator(this.dropBlocksHere).nth(4)).toBeEmpty;
+  await this.page.locator(this.parsons5Block1).dragTo(this.page.locator(this.parsons5DropBlocksHere),  {targetPosition: { x: 0, y: 350 }});
+  await this.page.locator(this.parsons5Block2).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+  await this.page.locator(this.parsons5Block3).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 208, y: 350 }});
+  await this.page.locator(this.parsons5Block4).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 238, y: 350 }});
+  await this.page.locator(this.parsons5Block5).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 178, y: 350 }});
+  await this.page.locator(this.parsons5Block6).dragTo(this.page.locator(this.parsons5DropBlocksHere),  { targetPosition: { x: 0, y: 350 }});
+  await expect(this.page.locator(this.dragFromHere).nth(4)).toBeEmpty;
+  await this.page.locator(this.parsons5Block1).dragTo(this.page.locator(this.dragFromHere).nth(4));
+  await this.page.locator(this.parsons5Block2).dragTo(this.page.locator(this.dragFromHere).nth(4));
+  await this.page.locator(this.parsons5Block3).dragTo(this.page.locator(this.dragFromHere).nth(4));
+  await this.page.locator(this.parsons5Block4).dragTo(this.page.locator(this.dragFromHere).nth(4));
+  await this.page.locator(this.parsons5Block5).dragTo(this.page.locator(this.dragFromHere).nth(4));
+  await this.page.locator(this.parsons5Block6).dragTo(this.page.locator(this.dragFromHere).nth(4));
+}
+
+async q5ClickShowSourceButton(){
+  await expect(this.page.locator(this.showSourceButton).nth(4)).toBeVisible;
+  await this.page.locator(this.showSourceButton).nth(4).click();
+}
+
+async q5ClickHideSourceButton(){
+  await expect(this.page.locator(this.hideSourceButton).nth(4)).toBeVisible;
+  await this.page.locator(this.hideSourceButton).nth(4).click();
+}
+
 
 //Question 6 Drag and Drop Methods //
 
@@ -381,7 +422,7 @@ async q6DragBlocksFromRightToLeft(){
   await this.page.locator(this.parsons6Block0).dragTo(this.page.locator(this.dragFromHere).nth(5));
   await this.page.locator(this.parsons6Block1).dragTo(this.page.locator(this.dragFromHere).nth(5));
   await this.page.locator(this.parsons6Block2).dragTo(this.page.locator(this.dragFromHere).nth(5));
-  await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dropBlocksHere).nth(5));
+  await this.page.locator(this.parsons6Block3).dragTo(this.page.locator(this.dragFromHere).nth(5));
 }
 
 async q6ClickShowSourceButton(){
