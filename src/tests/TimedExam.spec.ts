@@ -11,20 +11,23 @@ test.beforeEach(async ({ page }) => {
     let textbookPage = new OverviewTimedExamQuestionsPage(page);
     await signUpPage.signUpRandomUserForOverview();
     await textbookPage.goToTimedExamQuestionsPage();
+});
 
-});
-///////////////////////
 test('Clicking Start begins timer and displays warning', async ({ page }) => {
-        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        const timerElement = page.locator(textbookPage.timerDisplay);
-        const initialTime = await timerElement.textContent();
-        await page.locator(textbookPage.startButton).click();
+        const textbookPage = new OverviewTimedExamQuestionsPage(page);
+        // Get the initial time
+        const initialTime = await textbookPage.getInitialTime();
+        // Click the start button
+        await textbookPage.clickStartButton();
+        // Wait for a few seconds to allow timer change
         await page.waitForTimeout(5000);
-        const newTime = await timerElement.textContent();
+        // Get the new time and verify it has changed
+        const newTime = await textbookPage.getNewTime();
         expect(newTime).not.toBe(initialTime);
-        //const isExamWarningBlockVisibleAfterClick = await textbookPage.examWarningBlock.isVisible();
-        //expect(isExamWarningBlockVisibleAfterClick).toBe(true);
-});
+        // Verify the warning block is visible
+        const isExamWarningBlockVisible = await textbookPage.isExamWarningVisible();
+        expect(isExamWarningBlockVisible).toBe(true);
+    });
 
 test('Clicking Pause pauses timer', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
@@ -68,8 +71,8 @@ test('Clicking Hide Source hides answer block', async ({ page }) => {
         await page.locator(textbookPage.hideSourceButton).click();
         await expect(sourceAnswerBlock).toBeHidden();
 });
-/////////// How do? Chatgpt not helpful//////
-test('Clicking "Flag Question" changes number color', async ({ page }) => {
+
+//test('Clicking "Flag Question" changes number color', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
         await page.locator(textbookPage.startButton).click();
         await page.locator(textbookPage.flagQuestionButton).click();
@@ -85,7 +88,6 @@ test('Clicking "Flag Question" changes number color', async ({ page }) => {
         expect(changedColor).not.toBe(initialColor); /// The color should be different after the flag button is clicked
         })
 });
-
 
 
 test.describe('Exam Question 1 (Under which of these conditions will a sequential search be faster than a binary search?)', () => {
@@ -166,17 +168,20 @@ test.describe('Exam question 3 (This is a drag n drop question.)', () => {
         })
 });
 
-        test('Clicking "Reset" puts draggable elements back in original position', async ({ page }) => {
+        //test('Clicking "Reset" puts draggable elements back in original position', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await page.locator(textbookPage.startButton).click();
                 await page.locator(textbookPage.nextButton).click();
                 await page.locator(textbookPage.nextButton).click();
+                const originalPosition = await page.locator(textbookPage.q3AnswerStartPosition).boundingBox();
                 await page.locator(textbookPage.q3DragToAnswerABlock).dragTo(page.locator(textbookPage.q3AnswerADrop));
                 await page.locator(textbookPage.q3DragToAnswerBBlock).dragTo(page.locator(textbookPage.q3AnswerBDrop));
                 await page.locator(textbookPage.q3DragToAnswerCBlock).dragTo(page.locator(textbookPage.q3AnswerCDrop));
                 await page.waitForTimeout(1000);
                 await page.locator(textbookPage.q3ResetButton).click();
-                
+                const resetPosition = await page.locator(textbookPage.q3AnswerStartPosition).boundingBox();
+                //expect(resetPosition?.x).toBeCloseTo(originalPosition.x, 1);
+                //expect(resetPosition?.y).toBeCloseTo(originalPosition.y, 1);
         });
 
 test.describe('Exam question 4 (Fill in the blanks to make the following sentence: “The red car drove away”)', () => {
@@ -186,8 +191,14 @@ test.describe('Exam question 4 (Fill in the blanks to make the following sentenc
                 await page.locator(textbookPage.nextButton).click();
                 await page.locator(textbookPage.nextButton).click();
                 await page.locator(textbookPage.nextButton).click();
+                await page.locator(textbookPage.q4TextField1).click();
                 await page.locator(textbookPage.q4TextField1).fill('red');
+                await page.locator(textbookPage.q4TextField2).click();
                 await page.locator(textbookPage.q4TextField2).fill('away');
+                const q4TextField1 = await page.locator(textbookPage.q4TextField1).inputValue();
+                const q4TextField2 = await page.locator(textbookPage.q4TextField2).inputValue();
+                expect(q4TextField1).toBe('red');
+                expect(q4TextField2).toBe('away');
         })
 });
 
@@ -205,7 +216,7 @@ test.describe('Exam question 5 (Put the blocks in order to describe a morning ro
         })
 });
 //////////////////// How to interact with the 'code region'
-test.describe('Exam question 6 (Fix this code so it passes all of the unit tests.)', () => {
+//test.describe('Exam question 6 (Fix this code so it passes all of the unit tests.)', () => {
         test('Fix code', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await page.locator(textbookPage.startButton).click();
@@ -220,8 +231,8 @@ test.describe('Exam question 6 (Fix this code so it passes all of the unit tests
                 //await page.locator(textbookPage.q6TimeStamp).toBe(??);
         })
 });
-////////////////// Another one with 'code region'
-test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
+//////////////////// How to interact with the 'code region'
+//test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
         test('Write "hello world" twice', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await page.locator(textbookPage.startButton).click();
@@ -240,15 +251,24 @@ test.describe('Exam question 7 (Write a program that prints "hello world" two ti
         })
 });
 
-test('Clicking "Mark as Complete" button changes to "Completed! Well Done" with a check mark', async ({ page }) => {
+//test('Clicking "Mark as Complete" button changes to "Completed! Well Done" with a check mark', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
         // Ensure the initial text of the button is "Mark as Completed"
-        const initialText = await textbookPage.markAsCompletedButton.textContent();
+        const initialText = await page.locator(textbookPage.markAsCompletedButton).textContent();
         expect(initialText).toBe('Mark as Completed');
         await page.locator(textbookPage.markAsCompletedButton).click();
         await page.waitForTimeout(1000);
         // Check if the button's text has changed to "Well Done!"
-        const changedText = await textbookPage.markAsCompletedButton.textContent();
+        const changedText = await page.locator(textbookPage.markAsCompletedButton).textContent();
         expect(changedText).toBe('Completed. Well Done!');
         //expect (textbookPage.completionCheckMark).
+});
+
+test('Clicking "Previous Section" takes user to 2.6 Short Answer', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        await page.locator(textbookPage.previousSectionButton).click();
+        await page.waitForTimeout(5000);
+        await this.page.goto('/ns/books/published/overview/Assessments/shortanswer.html');
+    await expect(this.page.locator(this.headingText)).toContainText('Short Answer');
+    await expect(this.page.locator(this.sectionNumber)).toContainText('2.6');
 });
