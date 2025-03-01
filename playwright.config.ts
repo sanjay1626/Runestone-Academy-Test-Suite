@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './src/tests',
+  testMatch: '**/*.spec.ts',
   retries: 3,
   reporter: [['html', { outputFolder: 'src/reports', open: 'never' }]],
   use: {
