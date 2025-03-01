@@ -18,72 +18,72 @@ export class OverviewTextbookMultipleChoicePage extends TextbookPage{
   checkMeButton = 'button[name="do answer"]';
 
   //Question 1
-  q1PythonOption = "//input[@id='question1_1_opt_0']";
-  q1JavaOption = "//input[@id='question1_1_opt_1']";
-  q1COption = "//input[@id='question1_1_opt_2']";
-  q1MLOption = "//input[@id='question1_1_opt_3']";
-  q1Feedback = "//div[@id='question1_1_feedback']";
-  q1CheckMeButton = "//button[@id='question1_1']";
-  q1CompareMeButton = "//button[@id='question1_1_bcomp']";
-  q1ShowSourceButton = "//button[@id='question1_1_src_show']";
-  q1HideSourceButton = "//button[@id='question1_1_src_hide']";
+  q1PythonOption = '#question1_1_opt_0';
+  q1JavaOption = '#question1_1_opt_1';
+  q1COption = '#question1_1_opt_2';
+  q1MLOption = '#question1_1_opt_3';
+  q1Feedback = '#question1_1_feedback';
+  q1CheckMeButton = '#question1_1';
+  q1CompareMeButton = '#question1_1_bcomp';
+  q1ShowSourceButton = '#question1_1_src_show';
+  q1HideSourceButton = '#question1_1_src_hide';
 
   //Question 2
-  q2XIsNegative = '//input[@id="qce_1_opt_0"]';
-  q2XIsZero = '//input[@id="qce_1_opt_1"]';
-  q2XIsPositive = '//input[@id="qce_1_opt_2"]';
-  q2Feedback = '//div[@id="qce_1_feedback"]';
-  q2CheckMeButton = "//button[@id='qce_1']";
-  q2CompareMeButton = "//button[@id='qce_1_bcomp']";
-  q2ShowSourceButton = "//button[@id='qce_1_src_show']";
-  q2HideSourceButton = "//button[@id='qce_1_src_hide']";
+  q2XIsNegative = '#qce_1_opt_0';
+  q2XIsZero = '#qce_1_opt_1';
+  q2XIsPositive = '#qce_1_opt_2';
+  q2Feedback = '#qce_1_feedback';
+  q2CheckMeButton = '#qce_1';
+  q2CompareMeButton = '#qce_1_bcomp';
+  q2ShowSourceButton = '#qce_1_src_show';
+  q2HideSourceButton = '#qce_1_src_hide';
 
   //Question 3
-  q3OptionA = "//input[@id='over_turtle_which_draws_pict_mcq_opt_0']";
-  q3OptionB = "//input[@id='over_turtle_which_draws_pict_mcq_opt_1']";
-  q3OptionC = "//input[@id='over_turtle_which_draws_pict_mcq_opt_2']";
-  q3OptionD = "//input[@id='over_turtle_which_draws_pict_mcq_opt_3']";
-  q3CheckMeButton = "//div[@id='over_turtle_which_draws_pict_mcq']//button[contains(text(), 'Check Me')]";
-  q3Feedback = "//div[@id='over_turtle_which_draws_pict_mcq_feedback']";
-  q3CompareMeButton = "//button[@id='over_turtle_which_draws_pict_mcq_bcomp']";
-  q3ShowSourceButton = "//button[@id='over_turtle_which_draws_pict_mcq_src_show']";
-  q3HideSourceButton = "//div[@id='over_turtle_which_draws_pict_mcq_src_hide']";
+  q3OptionA = '#over_turtle_which_draws_pict_mcq_opt_0';
+  q3OptionB = '#over_turtle_which_draws_pict_mcq_opt_1';
+  q3OptionC = '#over_turtle_which_draws_pict_mcq_opt_2';
+  q3OptionD = '#over_turtle_which_draws_pict_mcq_opt_3';
+  q3CheckMeButton = '#over_turtle_which_draws_pict_mcq';
+  q3Feedback = '#over_turtle_which_draws_pict_mcq_feedback';
+  q3CompareMeButton = '#over_turtle_which_draws_pict_mcq_bcomp';
+  q3ShowSourceButton = '#over_turtle_which_draws_pict_mcq_src_show';
+  q3HideSourceButton = '#over_turtle_which_draws_pict_mcq_src_hide';
 
 
   // Question 4
-q4OptionA = "//input[@id='over_class_mcq_correct_person_def_code_block_opt_0']";
-q4OptionB = "//input[@id='over_class_mcq_correct_person_def_code_block_opt_1']";
-q4OptionC = "//input[@id='over_class_mcq_correct_person_def_code_block_opt_2']";
-q4OptionD = "//input[@id='over_class_mcq_correct_person_def_code_block_opt_3']";
-q4CheckMeButton = "//div[@id='over_class_mcq_correct_person_def_code_block']//button[contains(text(), 'Check Me')]";
-q4Feedback = "//div[@id='over_class_mcq_correct_person_def_code_block_feedback']";
-q4CompareMeButton = "//button[@id='over_class_mcq_correct_person_def_code_block_bcomp']";
-q4ShowSourceButton = "//button[@id='over_class_mcq_correct_person_def_code_block_src_show']";
-q4HideSourceButton = "//div[@id='over_class_mcq_correct_person_def_code_block_src_hide']";
+q4OptionA = '#over_class_mcq_correct_person_def_code_block_opt_0';
+q4OptionB = '#over_class_mcq_correct_person_def_code_block_opt_1';
+q4OptionC = '#over_class_mcq_correct_person_def_code_block_opt_2';
+q4OptionD = '#over_class_mcq_correct_person_def_code_block_opt_3';
+q4CheckMeButton = '#over_class_mcq_correct_person_def_code_block';
+q4Feedback = '#over_class_mcq_correct_person_def_code_block_feedback';
+q4CompareMeButton = '#over_class_mcq_correct_person_def_code_block_bcomp';
+q4ShowSourceButton = '#over_class_mcq_correct_person_def_code_block_src_show';
+q4HideSourceButton = '#over_class_mcq_correct_person_def_code_block_src_hide';
 
 
 //Question 5
-q5OptionA = "//input[@id='question1_2_opt_0']"; // Red
-q5OptionB = "//input[@id='question1_2_opt_1']"; // Yellow
-q5OptionC = "//input[@id='question1_2_opt_2']"; // Black
-q5OptionD = "//input[@id='question1_2_opt_3']"; // Green
-q5Feedback = "//div[@id='question1_2_feedback']";
-q5CheckMeButton = "//div[@id='question1_2']//button[contains(text(), 'Check Me')]";
-q5CompareMeButton = "//button[@id='question1_2_bcomp']";
-q5ShowSourceButton = "//button[@id='question1_2_src_show']";
-q5HideSourceButton = "//div[@id='question1_2_src_hide']";
+q5OptionA = '#question1_2_opt_0'; // Red
+q5OptionB = '#question1_2_opt_1'; // Yellow
+q5OptionC = '#question1_2_opt_2'; // Black
+q5OptionD = '#question1_2_opt_3'; // Green
+q5Feedback = '#question1_2_feedback';
+q5CheckMeButton = '#question1_2' //button[contains(text(), 'Check Me')]";
+q5CompareMeButton = '#question1_2_bcomp';
+q5ShowSourceButton = '#question1_2_src_show';
+q5HideSourceButton = '#question1_2_src_hide';
 
 
 //Question 6
-q6OptionA = 'input#mchoice_random_opt_0';
-q6OptionB = 'input#mchoice_random_opt_1';
-q6OptionC = 'input#mchoice_random_opt_2';
-q6OptionD = 'input#mchoice_random_opt_3';
-q6CheckMeButton = 'button#mchoice_random_check_me';
-q6Feedback = 'div#mchoice_random_feedback';
-q6CompareMeButton = "//button[@id='mchoice_random_bcomp']";
-q6ShowSourceButton = "//button[@id='mchoice_random_src_show']";
-q6HideSourceButton = "//div[@id='mchoice_random_src)hide']";
+q6OptionA = '#mchoice_random_opt_0';
+q6OptionB = '#mchoice_random_opt_1';
+q6OptionC = '#mchoice_random_opt_2';
+q6OptionD = '#mchoice_random_opt_3';
+q6CheckMeButton = '#mchoice_random';
+q6Feedback = '#mchoice_random_feedback';
+q6CompareMeButton = '#mchoice_random_bcomp';
+q6ShowSourceButton = '#mchoice_random_src_show';
+q6HideSourceButton = '#mchoice_random_src_hide';
 
 
 
