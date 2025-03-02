@@ -13,7 +13,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly supportRunestoneButton: Locator;
 
   // Progress
-  readonly progressStatus: Locator;
+  progressStatus: Locator;
   readonly markAsCompleteButton: Locator;
 
 
@@ -29,7 +29,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly compareButton: Locator;
   readonly showSourceButton: Locator;
   readonly showPreTextButton: Locator;
-  readonly activity1Correct: Locator
+  readonly activity1Correct: Locator;
+  readonly activity1Wrong: Locator;
   readonly activityText: Locator;
 
   // Activity 2.2.2 Fill in the Blank
@@ -69,37 +70,38 @@ export class OverviewFillInTheBlank extends TextbookPage {
     // Activity 2.2.1 Locators
     this.activity1FillInput = this.activity1Container.getByRole("textbox", {name: "input area",});
     this.activity1Correct = this.activity1Container.getByText('✔️ Correct.')
+    this.activity1Wrong = this.activity1Container.getByText('✖️ Incorrect. Note that the')
     this.activityText = page.getByText("Activity: 2.2.1 Fill in the Blank");
     this.checkMeButton = this.activity1Container.getByRole("button", {name: "Check me",});
     this.compareButton = this.activity1Container.getByRole("button", {name: "Compare me",});
-    this.showSourceButton = this.activity1Container.getByRole("button", {name: "Show Source",});
-    this.showPreTextButton = this.activity1Container.getByRole("button", {name: "Show PreTeXt",});
+    this.showSourceButton = this.showSourceButton = page.locator("#fill1512_src_show");
+    this.showPreTextButton = this.showPreTextButton = page.getByRole('button', { name: 'Show PreTeXt' });
 
     // Activity 2.2.2 Locators
     this.activity2FillInput1 = this.activity2Container.getByRole("textbox", {name: "input area",});
     this.activity2FillInput2 = this.activity2Container.getByRole("textbox", { name: "input area" }).nth(1);
     this.checkMeButton2 = this.activity2Container.getByRole("button", {name: "Check me",});
     this.compareButton2 = this.activity2Container.getByRole("button", {name: "Compare me",});
-    this.showSourceButton2 = this.activity2Container.getByRole("button", {name: "Show Source",});
+    this.showSourceButton2 = this.showSourceButton2 = page.locator("#fillDecVar1_src_show");
     this.activity2Text = page.getByText("Activity: 2.2.2 Fill in the Blank");
 
     // Activity 2.2.3 Locators
     this.activity3FillInput = this.activity3Container.getByRole("textbox", {name: "input area",});
     this.checkMeButton3 = this.activity3Container.getByRole("button", {name: "Check me",});
     this.compareButton3 = this.activity3Container.getByRole("button", {name: "Compare me",});
-    this.showSourceButton3 = this.activity3Container.getByRole("button", {name: "Show Source",});
+    this.showSourceButton3 = this.showSourceButton3 = page.locator("#fitb_casei_src_show");
     this.activity3Text = page.getByText("Activity: 2.2.3 Fill in the Blank");
 
     // Activity 2.2.4 Locators
     this.activity4FillInput = this.activity4Container.getByRole("textbox", {name: "input area",});
     this.checkMeButton4 = this.activity4Container.getByRole("button", {name: "Check me",});
     this.compareButton4 = this.activity4Container.getByRole("button", {name: "Compare me",});
-    this.showSourceButton4 = this.activity4Container.getByRole("button", {name: "Show Source",});
+    this.showSourceButton4 = this.showSourceButton4 = page.locator("#fitb_tolerance_src_show");
     this.activity4Text = page.getByText("Activity: 2.2.4 Fill in the Blank");
 
     // Support Message Box
-    this.supportMessageBox = page.getByText("Before you keep reading...");
-    this.supportRunestoneButton = page.getByRole("button", {name: "Support Runestone Academy Today",});
+    this.supportMessageBox = page.getByText('Before you keep reading... Runestone Academy can only continue if we get')
+    this.supportRunestoneButton = page.getByRole('button', { name: 'Support Runestone Academy' })
 
     // Progress Tracking
     this.progressStatus = page.getByText('You have attempted 1 of 5');
@@ -116,12 +118,50 @@ export class OverviewFillInTheBlank extends TextbookPage {
     await expect(this.headerText).toBeVisible();
     await expect(this.headerText).toContainText("Fill in the Blank");
     await expect(this.sectionNumber).toBeVisible();
-    // Verify Progress Tracking
-    await this.progressStatus.waitFor({ timeout: 7000 });
-    await expect(this.progressStatus).toBeVisible();
-    await expect(this.markAsCompleteButton).toBeVisible();
+   
+   // Verify Activity Containers
+    await expect(this.activity1Container).toBeVisible();
+    await expect(this.activity2Container).toBeVisible();
+    await expect(this.activity3Container).toBeVisible();
+    await expect(this.activity4Container).toBeVisible();
+   // Verify checkMeButton visibility for each activity
+    const buttonCheck = [
+        this.checkMeButton,
+        this.checkMeButton2,
+        this.checkMeButton3,
+        this.checkMeButton4,
+    ];
+    //Loop to check each button 
+    for (let i = 0; i < buttonCheck.length; i++) {
+      await expect(buttonCheck[i]).toBeVisible();
+    }
+    // Verify compareButton visibility for each activity
+    const compareButtonCheck = [
+        this.compareButton,
+        this.compareButton2,
+        this.compareButton3,
+        this.compareButton4,
+    ];
+    //Loop to check each button
+    for (let i = 0; i < compareButtonCheck.length; i++) {
+      await expect(compareButtonCheck[i]).toBeVisible();
+    }
+    //Verify showSourceButton visibility for each activity
+    const sourceButtons = [
+        this.showSourceButton,
+        this.showSourceButton2,
+        this.showSourceButton3,
+        this.showSourceButton4,
+    ]
+    //Loop to check each button
+    for (const button of sourceButtons) {
+        await button.waitFor({ state: "attached", timeout: 5000 }); // Ensure button is in the DOM
+        await expect(button).toBeVisible({ timeout: 5000 });
+        }
   }
-
+ 
+  
+  //User Actions Functions
   // Click "Check Me" button for a given activity
   async clickCheckMe(activityNumber: number) {
     await clickButton(
@@ -161,7 +201,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
       this.showSourceButton4,
     ], "Show Source", true);
   }
-  
+
 
   // Click "Support Runestone Academy" button
   async clickSupportRunestone() {
