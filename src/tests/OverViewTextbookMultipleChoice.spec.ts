@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
         test("User selects the correct answer (Python) and sees confirmation", async ({ page }) => {
             // Initialize the page object
             const textbookPage = new OverviewTextbookMultipleChoicePage(page);
-            // When user selects Java option
+            // When user selects Java option-
             await page.click(textbookPage.q1PythonOption);  // Ensure click action
             // And user clicks the "Check Me" button to submit the answer
             await page.click(textbookPage.q1CheckMeButton);  // Ensure click action the answer
