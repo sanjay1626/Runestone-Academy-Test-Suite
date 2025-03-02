@@ -133,7 +133,7 @@ q6HideSourceButton = '#mchoice_random_src_hide';
     await this.page.locator(this.checkMeButton).nth(0).click();
     await this.page.locator(this.q1Feedback).isVisible();
   }
-  async q1ClickCompareMe() {
+  async q1ClickCompareMe() {git
     await this.page.locator(this.q1CompareMeButton).click();
   }
   
