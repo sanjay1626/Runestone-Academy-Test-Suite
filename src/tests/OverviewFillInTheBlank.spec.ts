@@ -1,9 +1,6 @@
-import { LoginPage } from "../pages/loginPage";
-import { testData } from "../utils/testData";
 import { test, expect } from "@playwright/test";
 import { SignUpPage } from "../pages/signupPage";
 import { OverviewFillInTheBlank } from "../../src/pages/TextbookPages/OverviewFillInTheBlank";
-import exp from "constants";
 
 //Go to main page, sign up, go to fill in the blank page
 test.beforeEach(async ({ page }) => {
