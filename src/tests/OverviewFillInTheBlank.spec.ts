@@ -17,3 +17,19 @@ test("Navigate to Fill in the Blank page & verfiy header", async ({ page }) => {
   // Ensure navigation to Fill in the Blank page
   await textbookPage.goToFillInTheBlankPage();
 });
+test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
+  page,
+}) => {
+  let textbookPage = new OverviewFillInTheBlank(page);
+  await textbookPage.activity2Text.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity2Text).toBeVisible();
+  // Fill in the blank with "10"
+  await textbookPage.fillInput(1, "10");
+
+  // Click "Check Me" button
+  await textbookPage.clickCheckMe(1);
+
+  // Verify the "Correct" message appears
+  await textbookPage.activity1Correct.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity1Correct).toBeVisible();
+});

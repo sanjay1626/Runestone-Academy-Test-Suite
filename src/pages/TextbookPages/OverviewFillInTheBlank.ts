@@ -29,6 +29,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly compareButton: Locator;
   readonly showSourceButton: Locator;
   readonly showPreTextButton: Locator;
+  readonly activity1Correct: Locator
   readonly activityText: Locator;
 
   // Activity 2.2.2 Fill in the Blank
@@ -67,6 +68,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
 
     // Activity 2.2.1 Locators
     this.activity1FillInput = this.activity1Container.getByRole("textbox", {name: "input area",});
+    this.activity1Correct = this.activity1Container.getByText('✔️ Correct.')
     this.activityText = page.getByText("Activity: 2.2.1 Fill in the Blank");
     this.checkMeButton = this.activity1Container.getByRole("button", {name: "Check me",});
     this.compareButton = this.activity1Container.getByRole("button", {name: "Compare me",});
@@ -163,7 +165,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
 
   // Click "Support Runestone Academy" button
   async clickSupportRunestone() {
-    await expect(this.supportMessageBox).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
+    await expect(this.supportRunestoneButton).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
     await this.supportRunestoneButton.click();
   }
 
