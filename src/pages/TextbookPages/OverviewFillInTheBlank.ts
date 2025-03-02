@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from "@playwright/test";
 import { TextbookPage } from "../textbookPage";
+import { clickButton, getValidatedLocator } from "../../utils/buttonUtils"; // Import the helper functions
 // prettier-ignore
 export class OverviewFillInTheBlank extends TextbookPage {
   // Header & Section Number
@@ -117,7 +118,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
 
   // Click "Check Me" button for a given activity
   async clickCheckMe(activityNumber: number) {
-    await this.clickButton(
+    await clickButton(
       activityNumber,
       [
         this.checkMeButton,
@@ -127,11 +128,13 @@ export class OverviewFillInTheBlank extends TextbookPage {
       ],
       "Check Me"
     );
+    //for debugging
+    console.log(`Clicking "Check Me" button for Activity ${activityNumber}`);
   }
 
   // Click "Compare Me" button for a given activity
   async clickCompareMe(activityNumber: number) {
-    await this.clickButton(
+    await clickButton(
       activityNumber,
       [
         this.compareButton,
@@ -145,101 +148,49 @@ export class OverviewFillInTheBlank extends TextbookPage {
 
   // Click "Show Source" button for a given activity
   async clickShowSource(activityNumber: number) {
-    const showSourceButtons = [
+    await clickButton(activityNumber, [
       this.showSourceButton,
       this.showSourceButton2,
       this.showSourceButton3,
       this.showSourceButton4,
-    ];
-    await this.clickButton(
-      activityNumber,
-      showSourceButtons,
-      "Show Source",
-      true
-    );
+    ], "Show Source", true);
   }
-
-  // Generic button click helper with visibility check
-  private async clickButton(
-    activityNumber: number,
-    buttons: Locator[],
-    buttonName: string,
-    checkVisibility = false
-  ) {
-    const button = this.getValidatedLocator(
-      activityNumber,
-      buttons,
-      `${buttonName} Button`
-    );
-
-    if (checkVisibility && !(await button.isVisible())) {
-      throw new Error(
-        `${buttonName} is not visible for Activity ${activityNumber}`
-      );
-    }
-
-    await button.click();
-  }
+  
 
   // Click "Support Runestone Academy" button
   async clickSupportRunestone() {
+    await expect(this.supportMessageBox).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
     await this.supportRunestoneButton.click();
   }
 
   // Click "Mark as Complete" button
   async clickMarkAsComplete() {
+    await expect(this.markAsCompleteButton).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
     await this.markAsCompleteButton.click();
   }
 
   // Fill input fields for any activity
   async fillInput(activityNumber: number, input: string, secondInput?: string) {
     if (activityNumber === 2 && secondInput) {
-      await this.activity2FillInput1.fill(input);
-      await this.activity2FillInput2.fill(secondInput);
+      await Promise.all([
+        this.activity2FillInput1.fill(input),
+        this.activity2FillInput2.fill(secondInput),
+      ]);
     } else {
-      const fillInputs = [
-        this.activity1FillInput,
-        this.activity3FillInput,
-        this.activity4FillInput,
-      ];
-      await this.getValidatedLocator(
-        activityNumber,
-        fillInputs,
-        "Fill Input"
-      ).fill(input);
+      await getValidatedLocator(activityNumber, [this.activity1FillInput, this.activity3FillInput, this.activity4FillInput], "Fill Input").fill(input);
     }
   }
   
   // Verify activity text for a given activity
   async verifyActivityText(activityNumber: number, expectedText: string) {
-    const activityTexts = [
-      this.activityText,
-      this.activity2Text,
-      this.activity3Text,
-      this.activity4Text,
-    ];
-    await expect(
-      this.getValidatedLocator(activityNumber, activityTexts, "Activity Text")
-    ).toContainText(expectedText);
+    await expect(getValidatedLocator(activityNumber, [this.activityText, this.activity2Text, this.activity3Text, this.activity4Text], "Activity Text")).toContainText(expectedText);
   }
 
   // Get the number of attempts made
   async getAttemptCount(): Promise<number> {
-    const progressText = await this.progressStatus.textContent();
-    return parseInt(progressText?.match(/\d+/)?.[0] ?? "0", 10);
+    const progressText = await this.progressStatus.textContent() ?? "";
+    const match = progressText.match(/^You have attempted (\d+)/);
+    return match ? parseInt(match[1], 10) : 0; // Returns 0 if no match
   }
-
-  // Validate activity number and return corresponding locator
-  private getValidatedLocator(
-    activityNumber: number,
-    locators: Locator[],
-    locatorType: string
-  ): Locator {
-    if (activityNumber < 1 || activityNumber > locators.length) {
-      throw new Error(
-        `Invalid activity number: ${activityNumber} for ${locatorType}`
-      );
-    }
-    return locators[activityNumber - 1];
-  }
+  
 }
