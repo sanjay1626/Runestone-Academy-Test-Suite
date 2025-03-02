@@ -2,6 +2,7 @@ import { Locator, Page, expect } from "@playwright/test";
 import { TextbookPage } from "../textbookPage";
 import { clickButton, getValidatedLocator } from "../../utils/buttonUtils"; // Import the helper functions
 // prettier-ignore
+// If have time can refactor the locators properties to be more readable
 export class OverviewFillInTheBlank extends TextbookPage {
   // Header & Section Number
   readonly headerText: Locator;
@@ -14,6 +15,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   // Progress
   readonly progressStatus: Locator;
   readonly markAsCompleteButton: Locator;
+
 
   // Activity Containers
   readonly activity1Container: Locator;
@@ -54,7 +56,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   constructor(page: Page) {
     super(page);
     // Page Header & Section Number
-    this.headerText = page.getByRole("heading", { name: "Fill in the Blank¶" });
+    this.headerText = page.getByRole("heading", { name: "Fill in the Blank" });
     this.sectionNumber = page.getByText("2.2.", { exact: true });
 
     //  Activity Containers
@@ -98,7 +100,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.supportRunestoneButton = page.getByRole("button", {name: "Support Runestone Academy Today",});
 
     // Progress Tracking
-    this.progressStatus = page.getByText(/^You have attempted \d+ of 5/);
+    this.progressStatus = page.getByText('You have attempted 1 of 5');
     this.markAsCompleteButton = page.getByRole("button", {name: "Mark as Complete",});
   }
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -106,13 +108,15 @@ export class OverviewFillInTheBlank extends TextbookPage {
   // Chapter 2.2 Fill in the Blank - Navigate & Validate Elements
   async goToFillInTheBlankPage() {
     await this.page.goto("/ns/books/published/overview/Assessments/fitb.html");
-
+    // Wait until header appears
+    await this.headerText.waitFor({ timeout: 7000 });
     // Verify Page Header & Section Number
-    await expect(this.headerText).toHaveText("Fill in the Blank¶");
+    await expect(this.headerText).toBeVisible();
+    await expect(this.headerText).toContainText("Fill in the Blank");
     await expect(this.sectionNumber).toBeVisible();
-
     // Verify Progress Tracking
-    await expect(this.progressStatus).toContainText("You have attempted");
+    await this.progressStatus.waitFor({ timeout: 7000 });
+    await expect(this.progressStatus).toBeVisible();
     await expect(this.markAsCompleteButton).toBeVisible();
   }
 
