@@ -37,9 +37,6 @@ export class OverviewFillInTheBlank extends TextbookPage {
  
   readonly topAnswer: Locator;
   readonly closeTopAnswer: Locator;
-  
-
-  
   readonly activity1Wrong: Locator;
   readonly activityText: Locator;
 
@@ -84,7 +81,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.activityText = page.getByText("Activity: 2.2.1 Fill in the Blank");
     this.checkMeButton = this.activity1Container.getByRole("button", {name: "Check me",});
     this.compareButton = this.activity1Container.getByRole("button", {name: "Compare me",});
-    this.topAnswer = this.activity1Container.getByText('× Top Answers');
+    this.topAnswer = page.getByText('× Top Answers');
     this.closeTopAnswer = page.getByText('×');
     this.showSourceButton = this.showSourceButton = page.locator("#fill1512_src_show");
     this.sourceContent = page.getByText('.. fillintheblank:: fill1512');
@@ -175,8 +172,6 @@ export class OverviewFillInTheBlank extends TextbookPage {
         await expect(button).toBeVisible({ timeout: 5000 });
         }
   }
- 
-  
   //User Actions Functions
   // Click "Check Me" button for a given activity
   async clickCheckMe(activityNumber: number) {
@@ -193,7 +188,6 @@ export class OverviewFillInTheBlank extends TextbookPage {
     //for debugging
     console.log(`Clicking "Check Me" button for Activity ${activityNumber}`);
   }
-
   // Click "Compare Me" button for a given activity
   async clickCompareMe(activityNumber: number) {
     await clickButton(
@@ -206,8 +200,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
       ],
       "Compare Me"
     );
+    console.log(`Clicking "Compare Me" button for Activity ${activityNumber}`);
   }
-
   // Click "Show Source" button for a given activity
   async clickShowSource(activityNumber: number) {
     await clickButton(activityNumber, [
@@ -216,21 +210,18 @@ export class OverviewFillInTheBlank extends TextbookPage {
       this.showSourceButton3,
       this.showSourceButton4,
     ], "Show Source", true);
+    console.log(`Clicking "Show Source" button for Activity ${activityNumber}`);
   }
-
-
   // Click "Support Runestone Academy" button
   async clickSupportRunestone() {
     await expect(this.supportRunestoneButton).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
     await this.supportRunestoneButton.click();
   }
-
   // Click "Mark as Complete" button
   async clickMarkAsComplete() {
     await expect(this.markAsCompleteButton).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
     await this.markAsCompleteButton.click();
   }
-
   // Fill input fields for any activity
   async fillInput(activityNumber: number, input: string, secondInput?: string) {
     if (activityNumber === 2 && secondInput) {
@@ -240,35 +231,35 @@ export class OverviewFillInTheBlank extends TextbookPage {
       ]);
     } else {
       await getValidatedLocator(activityNumber, [this.activity1FillInput, this.activity3FillInput, this.activity4FillInput], "Fill Input").fill(input);
-    }
-  }
-  
+    };
+  };
   // Verify activity text for a given activity
   async verifyActivityText(activityNumber: number, expectedText: string) {
     await expect(getValidatedLocator(activityNumber, [this.activityText, this.activity2Text, this.activity3Text, this.activity4Text], "Activity Text")).toContainText(expectedText);
-  }
-
+  };
   // Get the number of attempts made
   async getAttemptCount(): Promise<number> {
     const progressText = await this.progressStatus.textContent() ?? "";
     const match = progressText.match(/^You have attempted (\d+)/);
     return match ? parseInt(match[1], 10) : 0; // Returns 0 if no match
-  }
+  };
   // Top Answer Modal
     async closeTopAnswerModal() {
-        await expect(this.closeTopAnswer).toBeVisible();
+        await expect(this.topAnswer).toBeVisible();
         await this.closeTopAnswer.click();
-    }
+    };
  // Show SourceContent Modal
     async showSourceContent() {
         await expect(this.sourceContent).toBeVisible();
         await this.hideSourceButton.click();
-    }
+    };
     // Show PreText Modal
     async clickPreTextButton() {
         await expect(this.showPreTextButton).toBeVisible();
         await this.showPreTextButton.click();
         await expect(this.preTextContent).toBeVisible();
         await this.hidePreTextButton.click();
-    }
+        console.log('Clicking "PreText" button for Activity 1');
+    };
+    
 }
