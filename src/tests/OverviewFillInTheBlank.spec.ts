@@ -49,8 +49,12 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
   await textbookPage.closeTopAnswerModal();
   // Verify the Top Answer is not visible
   await expect(textbookPage.topAnswer).not.toBeVisible();
+
+  // Click "Show Source" button
+  await textbookPage.clickShowSource(1);
+  await textbookPage.showSourceContent();
+  await expect(textbookPage.sourceContent).not.toBeVisible();
 });
-//
 // Verify the "Incorrect" message appears
 test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
   page,
