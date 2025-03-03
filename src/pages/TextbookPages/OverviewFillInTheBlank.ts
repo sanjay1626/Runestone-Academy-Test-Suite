@@ -44,8 +44,12 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly activity2FillInput1: Locator;
   readonly activity2FillInput2: Locator;
   readonly checkMeButton2: Locator;
+  readonly topAnswer2: Locator;
   readonly compareButton2: Locator;
   readonly showSourceButton2: Locator;
+  readonly sourceContent2: Locator;
+  readonly hideSourceButton2: Locator;
+  readonly activity2Correct: Locator;
   readonly activity2Text: Locator;
 
   // Activity 2.2.3 Fill in the Blank
@@ -91,11 +95,15 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.hidePreTextButton = page.getByRole('button', { name: 'Hide PreTeXt' })
 
     // Activity 2.2.2 Locators
-    this.activity2FillInput1 = this.activity2Container.getByRole("textbox", {name: "input area",});
-    this.activity2FillInput2 = this.activity2Container.getByRole("textbox", { name: "input area" }).nth(1);
+    this.activity2FillInput1 = this.activity2Container.locator('input').nth(0);
+    this.activity2FillInput2 = this.activity2Container.locator('input').nth(1);
     this.checkMeButton2 = this.activity2Container.getByRole("button", {name: "Check me",});
+    this.activity2Correct = this.activity2Container.getByText('✔️ Correct. You typically use whole numbers for ages after age 1. ✔️ Correct.');
+    this.topAnswer2 = this.activity2Container.getByText('× Top Answers',{exact: true});
     this.compareButton2 = this.activity2Container.getByRole("button", {name: "Compare me",});
     this.showSourceButton2 = this.showSourceButton2 = page.locator("#fillDecVar1_src_show");
+    this.sourceContent2 = page.getByText('fillintheblank:: fillDecVar1 Fill in the following: |blank| ``age =`` |blank')
+    this.hideSourceButton2 = page.getByRole('button', { name: 'Hide Source' })
     this.activity2Text = page.getByText("Activity: 2.2.2 Fill in the Blank");
 
     // Activity 2.2.3 Locators
@@ -224,15 +232,26 @@ export class OverviewFillInTheBlank extends TextbookPage {
   }
   // Fill input fields for any activity
   async fillInput(activityNumber: number, input: string, secondInput?: string) {
+    const allInputs = await this.activity2Container.locator('input').allTextContents();
+    console.log("Found input fields:", allInputs);
+
     if (activityNumber === 2 && secondInput) {
-      await Promise.all([
-        this.activity2FillInput1.fill(input),
-        this.activity2FillInput2.fill(secondInput),
-      ]);
-    } else {
-      await getValidatedLocator(activityNumber, [this.activity1FillInput, this.activity3FillInput, this.activity4FillInput], "Fill Input").fill(input);
-    };
-  };
+        // Ensure correct input fields are targeted
+        await this.activity2FillInput1.waitFor({ state: "visible", timeout: 3000 });
+        await this.activity2FillInput1.fill(input);
+        await this.activity2FillInput2.waitFor({ state: "visible", timeout: 3000 });
+        await this.activity2FillInput2.fill(secondInput);
+        } else {
+            const fillInputs = [
+                this.activity1FillInput,
+                this.activity3FillInput,
+                this.activity4FillInput,
+         ];
+            await getValidatedLocator(activityNumber, fillInputs, "Fill Input").fill(input);
+        }
+    }
+
+
   // Verify activity text for a given activity
   async verifyActivityText(activityNumber: number, expectedText: string) {
     await expect(getValidatedLocator(activityNumber, [this.activityText, this.activity2Text, this.activity3Text, this.activity4Text], "Activity Text")).toContainText(expectedText);
@@ -253,6 +272,16 @@ export class OverviewFillInTheBlank extends TextbookPage {
         await expect(this.sourceContent).toBeVisible();
         await this.hideSourceButton.click();
     };
+    async showSourceContent2() {
+        await expect(this.sourceContent2).toBeVisible();
+        await this.hideSourceButton2.click();
+        console.log('Clicking "Hide Source" button for Activity 2');
+    };
+
+
+
+
+
     // Show PreText Modal
     async clickPreTextButton() {
         await expect(this.showPreTextButton).toBeVisible();

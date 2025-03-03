@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { SignUpPage } from "../pages/signupPage";
 import { OverviewFillInTheBlank } from "../../src/pages/TextbookPages/OverviewFillInTheBlank";
 import { text } from "stream/consumers";
-
+//prettier-ignore
 //Go to main page, sign up, go to fill in the blank page
 test.beforeEach(async ({ page }) => {
   console.log(`Running ${test.info().title}`);
@@ -75,4 +75,43 @@ test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
   // Verify the "Correct" message appears
   await textbookPage.activity1Wrong.waitFor({ timeout: 7000 });
   await expect(textbookPage.activity1Wrong).toBeVisible();
+});
+
+test("Activity 2.2.2 - Verify correct input and interactions", async ({
+  page,
+}) => {
+  const textbookPage = new OverviewFillInTheBlank(page);
+
+  // Navigate to Fill in the Blank Page
+  await textbookPage.goToFillInTheBlankPage();
+
+  // Ensure Activity 2 is visible
+  await expect(textbookPage.activity2Container).toBeVisible();
+
+  // Fill both input fields
+
+  await textbookPage.fillInput(2, "int", "5");
+
+  // Click "Check Me" button
+  await textbookPage.clickCheckMe(2);
+
+  // Verify correct message appears
+  await textbookPage.activity2Correct.waitFor({ timeout: 7000 });
+  await expect(
+    textbookPage.activity2Correct.getByText(
+      "✔️ Correct. You typically use whole numbers for ages after age 1. ✔️ Correct."
+    )
+  ).toBeVisible();
+
+  // Click "CompareMe" button
+  await textbookPage.clickCompareMe(2);
+  // Click the "X" button to close the Top Answer
+  await textbookPage.closeTopAnswerModal();
+  // Verify the Top Answer is not visible
+  await expect(textbookPage.topAnswer).not.toBeVisible;
+
+  // Click "Show Source" button
+  await textbookPage.clickShowSource(2);
+  await textbookPage.showSourceContent2();
+  await expect(textbookPage.sourceContent2).not.toBeVisible();
 });
