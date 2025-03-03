@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { SignUpPage } from "../pages/signupPage";
 import { OverviewFillInTheBlank } from "../../src/pages/TextbookPages/OverviewFillInTheBlank";
+import { text } from "stream/consumers";
 
 //Go to main page, sign up, go to fill in the blank page
 test.beforeEach(async ({ page }) => {
@@ -41,8 +42,15 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
   // Verify the "Correct" message appears
   await textbookPage.activity1Correct.waitFor({ timeout: 7000 });
   await expect(textbookPage.activity1Correct).toBeVisible();
-});
 
+  // Click "CompareMe" button
+  await textbookPage.clickCompareMe(1);
+  // Click the "X" button to close the Top Answer
+  await textbookPage.closeTopAnswerModal();
+  // Verify the Top Answer is not visible
+  await expect(textbookPage.topAnswer).not.toBeVisible();
+});
+//
 // Verify the "Incorrect" message appears
 test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
   page,

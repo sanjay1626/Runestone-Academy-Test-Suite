@@ -30,6 +30,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly showSourceButton: Locator;
   readonly showPreTextButton: Locator;
   readonly activity1Correct: Locator;
+  readonly topAnswer: Locator;
+  readonly closeTopAnswer: Locator;
   readonly activity1Wrong: Locator;
   readonly activityText: Locator;
 
@@ -74,6 +76,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.activityText = page.getByText("Activity: 2.2.1 Fill in the Blank");
     this.checkMeButton = this.activity1Container.getByRole("button", {name: "Check me",});
     this.compareButton = this.activity1Container.getByRole("button", {name: "Compare me",});
+    this.topAnswer = this.activity1Container.getByText('× Top Answers');
+    this.closeTopAnswer = page.getByText('×');
     this.showSourceButton = this.showSourceButton = page.locator("#fill1512_src_show");
     this.showPreTextButton = this.showPreTextButton = page.getByRole('button', { name: 'Show PreTeXt' });
 
@@ -239,4 +243,12 @@ export class OverviewFillInTheBlank extends TextbookPage {
     return match ? parseInt(match[1], 10) : 0; // Returns 0 if no match
   }
   
+
+async closeTopAnswerModal() {
+   
+   
+
+    await this.closeTopAnswer.click();
+}
+
 }
