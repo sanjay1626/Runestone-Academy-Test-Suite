@@ -31,6 +31,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly sourceContent: Locator;
   readonly hideSourceButton: Locator;
   readonly showPreTextButton: Locator;
+  readonly preTextContent: Locator;
+  readonly hidePreTextButton: Locator;
   readonly activity1Correct: Locator;
  
   readonly topAnswer: Locator;
@@ -85,9 +87,11 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.topAnswer = this.activity1Container.getByText('× Top Answers');
     this.closeTopAnswer = page.getByText('×');
     this.showSourceButton = this.showSourceButton = page.locator("#fill1512_src_show");
-    this.sourceContent = page.getByText('.. fillintheblank:: fill1512')
-    this.hideSourceButton = page.getByRole('button', { name: 'Hide Source' })
-    this.showPreTextButton = this.showPreTextButton = page.getByRole('button', { name: 'Show PreTeXt' });
+    this.sourceContent = page.getByText('.. fillintheblank:: fill1512');
+    this.hideSourceButton = page.getByRole('button', { name: 'Hide Source' });
+    this.showPreTextButton = page.getByRole('button', { name: 'Show PreTeXt' });
+    this.preTextContent = page.getByText('<exercise label="fillin-')
+    this.hidePreTextButton = page.getByRole('button', { name: 'Hide PreTeXt' })
 
     // Activity 2.2.2 Locators
     this.activity2FillInput1 = this.activity2Container.getByRole("textbox", {name: "input area",});
@@ -259,5 +263,12 @@ export class OverviewFillInTheBlank extends TextbookPage {
     async showSourceContent() {
         await expect(this.sourceContent).toBeVisible();
         await this.hideSourceButton.click();
+    }
+    // Show PreText Modal
+    async clickPreTextButton() {
+        await expect(this.showPreTextButton).toBeVisible();
+        await this.showPreTextButton.click();
+        await expect(this.preTextContent).toBeVisible();
+        await this.hidePreTextButton.click();
     }
 }

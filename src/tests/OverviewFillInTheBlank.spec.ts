@@ -54,6 +54,10 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
   await textbookPage.clickShowSource(1);
   await textbookPage.showSourceContent();
   await expect(textbookPage.sourceContent).not.toBeVisible();
+
+  // Click "PreText" button
+  await textbookPage.clickPreTextButton();
+  await expect(textbookPage.preTextContent).not.toBeVisible();
 });
 // Verify the "Incorrect" message appears
 test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
