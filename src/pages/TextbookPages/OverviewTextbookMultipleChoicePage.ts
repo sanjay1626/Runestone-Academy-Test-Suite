@@ -13,7 +13,7 @@ export class OverviewTextbookMultipleChoicePage extends TextbookPage{
   // Locator Strings
   //Page heading and common content
   headingText = 'section#multiple-choice > h1';
-  chapterOverview = 'section#multiple-choice p'
+  chapterOverview = 'section#multiple-choice p';
   sectionNumber = '//span[@class="section-number"]';
   checkMeButton = 'button[name="do answer"]';
 
@@ -68,7 +68,7 @@ q5OptionB = '#question1_2_opt_1'; // Yellow
 q5OptionC = '#question1_2_opt_2'; // Black
 q5OptionD = '#question1_2_opt_3'; // Green
 q5Feedback = '#question1_2_feedback';
-q5CheckMeButton = '#question1_2' //button[contains(text(), 'Check Me')]";
+q5CheckMeButton = '#question1_2'; //button[contains(text(), 'Check Me')]";
 q5CompareMeButton = '#question1_2_bcomp';
 q5ShowSourceButton = '#question1_2_src_show';
 q5HideSourceButton = '#question1_2_src_hide';
@@ -85,8 +85,6 @@ q6CompareMeButton = '#mchoice_random_bcomp';
 q6ShowSourceButton = '#mchoice_random_src_show';
 q6HideSourceButton = '#mchoice_random_src_hide';
 
-
-
   ///////////////////////////////////////////////////////
   //  Navigation methods
 
@@ -98,7 +96,6 @@ q6HideSourceButton = '#mchoice_random_src_hide';
     await this.page.goto('/ns/books/published/overview/Assessments/multiplechoice.html');
     await expect(this.page.locator(this.headingText)).toContainText('Multiple Choice');
     await expect(this.page.locator(this.sectionNumber)).toContainText('2.1');
-    //await expect(this.page.locator(this.chapterOverview)).toContainText('It is also possible to embed simple questions into the text.  These');
     await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('It is also possible to embed simple questions into the text.  These');
     await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('questions provide a way for the students to check themselves as they go along.  The questions also provide feedback so that you can');
     await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('understand why an answer may or may not be correct.');
@@ -133,7 +130,7 @@ q6HideSourceButton = '#mchoice_random_src_hide';
     await this.page.locator(this.checkMeButton).nth(0).click();
     await this.page.locator(this.q1Feedback).isVisible();
   }
-  async q1ClickCompareMe() {git
+  async q1ClickCompareMe() {
     await this.page.locator(this.q1CompareMeButton).click();
   }
   
@@ -181,25 +178,25 @@ q6HideSourceButton = '#mchoice_random_src_hide';
   // Question 3 methods
   async q3SelectOptionA() {
     await this.page.locator(this.q3OptionA).click();
-    await this.page.locator(this.q3CheckMeButton).nth(0).click();
+    await this.page.locator(this.q3CheckMeButton).nth(2).click();
     await this.page.locator(this.q3Feedback).isVisible();
   }
   
   async q3SelectOptionB() {
     await this.page.locator(this.q3OptionB).click();
-    await this.page.locator(this.q3CheckMeButton).nth(0).click();
+    await this.page.locator(this.q3CheckMeButton).nth(2).click();
     await this.page.locator(this.q3Feedback).isVisible();
   }
   
   async q3SelectOptionC() {
     await this.page.locator(this.q3OptionC).click();
-    await this.page.locator(this.q3CheckMeButton).nth(0).click();
+    await this.page.locator(this.q3CheckMeButton).nth(2).click();
     await this.page.locator(this.q3Feedback).isVisible();
   }
   
   async q3SelectOptionD() {
     await this.page.locator(this.q3OptionD).click();
-    await this.page.locator(this.q3CheckMeButton).nth(0).click();
+    await this.page.locator(this.q3CheckMeButton).nth(2).click();
     await this.page.locator(this.q3Feedback).isVisible();
   }
   async q3ClickCompareMe() {
@@ -218,25 +215,25 @@ q6HideSourceButton = '#mchoice_random_src_hide';
 
   async q4SelectOptionA() {
     await this.page.click(this.q4OptionA);
-    await this.page.locator(this.q4CheckMeButton).nth(0).click();
+    await this.page.locator(this.q4CheckMeButton).nth(3).click();
     await this.page.locator(this.q4Feedback).isVisible();
   }
 
   async q4SelectOptionB() {
     await this.page.click(this.q4OptionB);
-    await this.page.locator(this.q4CheckMeButton).nth(0).click();
+    await this.page.locator(this.q4CheckMeButton).nth(3).click();
     await this.page.locator(this.q4Feedback).isVisible();
   }
 
   async q4SelectOptionC() {
     await this.page.click(this.q4OptionC);
-    await this.page.locator(this.q4CheckMeButton).nth(0).click();
+    await this.page.locator(this.q4CheckMeButton).nth(3).click();
     await this.page.locator(this.q4Feedback).isVisible();
   }
 
   async q4SelectOptionD() {
     await this.page.click(this.q4OptionD);
-    await this.page.locator(this.q4CheckMeButton).nth(0).click();
+    await this.page.locator(this.q4CheckMeButton).nth(3).click();
     await this.page.locator(this.q4Feedback).isVisible();
   }
 
@@ -257,25 +254,25 @@ q6HideSourceButton = '#mchoice_random_src_hide';
 
   async q5SelectOptionA() {
     await this.page.click(this.q5OptionA);
-    await this.page.locator(this.q5CheckMeButton).nth(0).click();
+    await this.page.locator(this.q5CheckMeButton).nth(4).click();
     await this.page.locator(this.q5Feedback).isVisible();
   }
 
   async q5SelectOptionB() {
     await this.page.click(this.q5OptionB);
-    await this.page.locator(this.q5CheckMeButton).nth(0).click();
+    await this.page.locator(this.q5CheckMeButton).nth(4).click();
     await this.page.locator(this.q5Feedback).isVisible();
   }
 
   async q5SelectOptionC() {
     await this.page.click(this.q5OptionC);
-    await this.page.locator(this.q5CheckMeButton).nth(0).click();
+    await this.page.locator(this.q5CheckMeButton).nth(4).click();
     await this.page.locator(this.q5Feedback).isVisible();
   }
 
   async q5SelectOptionD() {
     await this.page.click(this.q5OptionD);
-    await this.page.locator(this.q5CheckMeButton).nth(0).click();
+    await this.page.locator(this.q5CheckMeButton).nth(4).click();
     await this.page.locator(this.q5Feedback).isVisible();
   }
 
@@ -295,25 +292,25 @@ q6HideSourceButton = '#mchoice_random_src_hide';
 
   async q6SelectZero() {
     await this.page.click(this.q6OptionA);
-    await this.page.locator(this.q6CheckMeButton).nth(0).click();
+    await this.page.locator(this.q6CheckMeButton).nth(5).click();
     await this.page.locator(this.q6Feedback).isVisible();
   }
 
   async q6SelectOne() {
     await this.page.click(this.q6OptionB);
-    await this.page.locator(this.q6CheckMeButton).nth(0).click();
+    await this.page.locator(this.q6CheckMeButton).nth(5).click();
     await this.page.locator(this.q6Feedback).isVisible();
   }
 
   async q6SelectTwo() {
     await this.page.click(this.q6OptionC);
-    await this.page.locator(this.q6CheckMeButton).nth(0).click();
+    await this.page.locator(this.q6CheckMeButton).nth(5).click();
     await this.page.locator(this.q6Feedback).isVisible();
   }
 
   async q6SelectThree() {
     await this.page.click(this.q6OptionD);
-    await this.page.locator(this.q6CheckMeButton).nth(0).click();
+    await this.page.locator(this.q6CheckMeButton).nth(5).click();
     await this.page.locator(this.q6Feedback).isVisible();
   }
 
