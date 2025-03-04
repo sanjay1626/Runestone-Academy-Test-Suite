@@ -9,34 +9,48 @@ export class OverviewShortAnswerPage extends TextbookPage{
     this.page = page;
   }
 
-//  Page element selectors
+//---Page Element Selectors
+
 //Page heading and common content
 private headingText = "section#short-answer > h1";
 private sectionNumber = "span.section-number";
 
+//Text areas and buttons
+private textArea2_6_1 = '#shorta1_solution';
+private textArea2_6_2 = '#shortattach1_solution';
 
-//  Navigation methods
+private saveButton = '.btn-success';
 
+
+
+//---Page Methods
+
+//Navigation methods
    async goToShortAnswerPage(){
     await this.page.goto('/ns/books/published/overview/Assessments/shortanswer.html');
     await expect(this.page.locator(this.headingText)).toContainText('Short Answer');
-    await expect(this.page.locator(this.sectionNumber)).toContainText('2.6');
-   
-   /*  could improve this method by adding more page elements?:
-      shorta1 textarea
-      shorta1 save button
-      show source button
-      show pretext button
-      shortattach1 textarea
-      shortattach1 save button
-      choose file button
-
-    //await expect(this.page.locator(this.chapterOverview)).toContainText('It is also possible to embed simple questions into the text.  These');
-    await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('It is also possible to embed simple questions into the text.  These');
-    await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('questions provide a way for the students to check themselves as they go along.  The questions also provide feedback so that you can');
-    await expect(this.page.locator(this.chapterOverview).nth(0)).toContainText('understand why an answer may or may not be correct.');
-    await expect(this.page.locator(this.chapterOverview).nth(1)).toContainText('Check your understanding');
-*/
-
+    await expect(this.page.locator(this.sectionNumber)).toContainText('2.6')
   }
+  
+//Action methods
+  async fillTextArea2_6_1(){
+    await this.page.locator(this.textArea2_6_1).fill("Test input");
+}
+async fillTextArea2_6_2(){
+  await this.page.locator(this.textArea2_6_2).fill("Test input");
+}
+
+
+async clickSaveButton2_6_1(){
+  await this.page.locator(this.saveButton).nth(0).click();
+}
+async clickSaveButton2_6_2(){
+  await this.page.locator(this.saveButton).nth(1).click();
+}
+
+    //---methods that could added in the future:
+    // combine fill and save methods
+    // remove focus in 2.6.1 and 2.6.2 text areas
+    // getFeedbackMessage (for saved, not saved, and has been saved)
+
 }
