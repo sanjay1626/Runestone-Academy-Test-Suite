@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { SignUpPage } from "../pages/signupPage";
 import { OverviewFillInTheBlank } from "../../src/pages/TextbookPages/OverviewFillInTheBlank";
 import { text } from "stream/consumers";
-//prettier-ignore
+
 //Go to main page, sign up, go to fill in the blank page
 test.beforeEach(async ({ page }) => {
   console.log(`Running ${test.info().title}`);
@@ -34,6 +34,7 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
   await textbookPage.activityText.waitFor({ timeout: 7000 });
   await expect(textbookPage.activityText).toBeVisible();
   // Fill in the blank with "10"
+  await textbookPage.activity1FillInput.highlight();
   await textbookPage.fillInput(1, "10");
 
   // Click "Check Me" button
@@ -59,7 +60,7 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
   await textbookPage.clickPreTextButton();
   await expect(textbookPage.preTextContent).not.toBeVisible();
 });
-// Verify the "Incorrect" message appears
+
 test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
   page,
 }) => {
@@ -67,6 +68,7 @@ test("Fill in Activity 2.2.1 with '10' and verify InCorrect message", async ({
   await textbookPage.activityText.waitFor({ timeout: 7000 });
   await expect(textbookPage.activityText).toBeVisible();
   // Fill in the blank with "10"
+  await textbookPage.activity1FillInput.highlight();
   await textbookPage.fillInput(1, "5");
 
   // Click "Check Me" button
@@ -89,7 +91,8 @@ test("Activity 2.2.2 - Verify correct input and interactions", async ({
   await expect(textbookPage.activity2Container).toBeVisible();
 
   // Fill both input fields
-
+  await textbookPage.activity2FillInput1.highlight();
+  await textbookPage.activity2FillInput2.highlight();
   await textbookPage.fillInput(2, "int", "5");
 
   // Click "Check Me" button
@@ -115,6 +118,7 @@ test("Activity 2.2.2 - Verify correct input and interactions", async ({
   await textbookPage.showSourceContent(2);
   await expect(textbookPage.sourceContent2).not.toBeVisible();
 });
+
 test("Fill in Activity 2.2.3 and verify Correct message", async ({ page }) => {
   let textbookPage = new OverviewFillInTheBlank(page);
 
@@ -146,6 +150,7 @@ test("Fill in Activity 2.2.3 and verify Correct message", async ({ page }) => {
   await textbookPage.showSourceContent(3);
   await expect(textbookPage.sourceContent3).not.toBeVisible();
 });
+
 test("Fill in Activity 2.2.4 and verify Correct message", async ({ page }) => {
   let textbookPage = new OverviewFillInTheBlank(page);
 
@@ -154,6 +159,7 @@ test("Fill in Activity 2.2.4 and verify Correct message", async ({ page }) => {
   await expect(textbookPage.activity4Text).toBeVisible();
 
   // Fill in the blank with the correct answer (modify value as needed)
+  await textbookPage.activity4FillInput.highlight();
   await textbookPage.fillInput(4, "0.33333");
 
   // Click "Check Me" button
