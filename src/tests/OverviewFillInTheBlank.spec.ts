@@ -146,3 +146,32 @@ test("Fill in Activity 2.2.3 and verify Correct message", async ({ page }) => {
   await textbookPage.showSourceContent(3);
   await expect(textbookPage.sourceContent3).not.toBeVisible();
 });
+test("Fill in Activity 2.2.4 and verify Correct message", async ({ page }) => {
+  let textbookPage = new OverviewFillInTheBlank(page);
+
+  // Wait for Activity 4 to be visible
+  await textbookPage.activity4Text.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity4Text).toBeVisible();
+
+  // Fill in the blank with the correct answer (modify value as needed)
+  await textbookPage.fillInput(4, "0.33333");
+
+  // Click "Check Me" button
+  await textbookPage.clickCheckMe(4);
+
+  // Verify the "Correct" message appears
+  await textbookPage.activity4Correct.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity4Correct).toBeVisible();
+
+  // Click "Compare Me" button
+  await textbookPage.clickCompareMe(4);
+  // Click the "X" button to close the Top Answer
+  await textbookPage.closeTopAnswerModal();
+  // Verify the Top Answer is not visible
+  await expect(textbookPage.topAnswer).not.toBeVisible();
+
+  // Click "Show Source" button
+  await textbookPage.clickShowSource(4);
+  await textbookPage.showSourceContent(4);
+  await expect(textbookPage.sourceContent4).not.toBeVisible();
+});

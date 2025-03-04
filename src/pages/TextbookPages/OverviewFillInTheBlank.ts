@@ -73,6 +73,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly showSourceButton4: Locator;
   readonly sourceContent4: Locator;
   readonly hideSourceButton4: Locator;
+  readonly activity4Correct: Locator;
   readonly activity4Text: Locator;
 
   constructor(page: Page) {
@@ -132,6 +133,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.showSourceButton4 = this.showSourceButton4 = page.locator("#fitb_tolerance_src_show");
     this.sourceContent4 = page.getByText('fillintheblank:: fitb_tolerance What is 1/3 as a decimal value? Provide at');
     this.hideSourceButton4 = page.locator('#fitb_tolerance_src_hide')
+    this.activity4Correct = this.activity4Container.getByText('✔️ Correct. Any value in the');
     this.activity4Text = page.getByText("Activity: 2.2.4 Fill in the Blank");
 
     // Support Message Box
