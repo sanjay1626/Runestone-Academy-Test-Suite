@@ -52,7 +52,7 @@ test("Fill in Activity 2.2.1 with '10' and verify Correct message", async ({
 
   // Click "Show Source" button
   await textbookPage.clickShowSource(1);
-  await textbookPage.showSourceContent();
+  await textbookPage.showSourceContent(1);
   await expect(textbookPage.sourceContent).not.toBeVisible();
 
   // Click "PreText" button
@@ -112,6 +112,6 @@ test("Activity 2.2.2 - Verify correct input and interactions", async ({
 
   // Click "Show Source" button
   await textbookPage.clickShowSource(2);
-  await textbookPage.showSourceContent2();
+  await textbookPage.showSourceContent(2);
   await expect(textbookPage.sourceContent2).not.toBeVisible();
 });

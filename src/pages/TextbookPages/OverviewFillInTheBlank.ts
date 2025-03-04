@@ -1,6 +1,10 @@
 import { Locator, Page, expect } from "@playwright/test";
 import { TextbookPage } from "../textbookPage";
-import { clickButton, getValidatedLocator } from "../../utils/buttonUtils"; // Import the helper functions
+import {
+  clickButton,
+  getValidatedLocator,
+  toggleSourceContent,
+} from "../../utils/buttonUtils"; // Import the helper functions
 // prettier-ignore
 // If have time can refactor the locators properties to be more readable
 export class OverviewFillInTheBlank extends TextbookPage {
@@ -57,6 +61,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly checkMeButton3: Locator;
   readonly compareButton3: Locator;
   readonly showSourceButton3: Locator;
+  readonly sourceContent3: Locator;
+  readonly hideSourceButton3: Locator;
   readonly activity3Text: Locator;
 
   // Activity 2.2.4 Fill in the Blank
@@ -64,6 +70,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly checkMeButton4: Locator;
   readonly compareButton4: Locator;
   readonly showSourceButton4: Locator;
+  readonly sourceContent4: Locator;
+  readonly hideSourceButton4: Locator;
   readonly activity4Text: Locator;
 
   constructor(page: Page) {
@@ -111,6 +119,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.checkMeButton3 = this.activity3Container.getByRole("button", {name: "Check me",});
     this.compareButton3 = this.activity3Container.getByRole("button", {name: "Compare me",});
     this.showSourceButton3 = this.showSourceButton3 = page.locator("#fitb_casei_src_show");
+    this.sourceContent3 = page.getByText('fillintheblank:: fitb_casei :casei: What is the opposite of yes? - :no: Correct');
+    this.hideSourceButton3 = page.locator('#fitb_casei_src_hide');
     this.activity3Text = page.getByText("Activity: 2.2.3 Fill in the Blank");
 
     // Activity 2.2.4 Locators
@@ -118,6 +128,8 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.checkMeButton4 = this.activity4Container.getByRole("button", {name: "Check me",});
     this.compareButton4 = this.activity4Container.getByRole("button", {name: "Compare me",});
     this.showSourceButton4 = this.showSourceButton4 = page.locator("#fitb_tolerance_src_show");
+    this.sourceContent4 = page.getByText('fillintheblank:: fitb_tolerance What is 1/3 as a decimal value? Provide at');
+    this.hideSourceButton4 = page.locator('#fitb_tolerance_src_hide')
     this.activity4Text = page.getByText("Activity: 2.2.4 Fill in the Blank");
 
     // Support Message Box
@@ -180,6 +192,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
         await expect(button).toBeVisible({ timeout: 5000 });
         }
   }
+
   //User Actions Functions
   // Click "Check Me" button for a given activity
   async clickCheckMe(activityNumber: number) {
@@ -220,6 +233,29 @@ export class OverviewFillInTheBlank extends TextbookPage {
     ], "Show Source", true);
     console.log(`Clicking "Show Source" button for Activity ${activityNumber}`);
   }
+  // Show Source Content and Hide Source Content for a given 
+  async showSourceContent(activityNumber: number) {
+    const sourceContents = [
+      this.sourceContent,
+      this.sourceContent2,
+      this.sourceContent3,
+      this.sourceContent4,
+    ];
+  
+    const hideSourceButtons = [
+      this.hideSourceButton,
+      this.hideSourceButton2,
+      this.hideSourceButton3,
+      this.hideSourceButton4,
+    ];
+  
+    await toggleSourceContent(
+      sourceContents[activityNumber - 1],
+      hideSourceButtons[activityNumber - 1],
+      activityNumber
+    );
+  }
+  
   // Click "Support Runestone Academy" button
   async clickSupportRunestone() {
     await expect(this.supportRunestoneButton).toBeVisible({ timeout: 5000 }); // Wait up to 5 second
@@ -267,20 +303,16 @@ export class OverviewFillInTheBlank extends TextbookPage {
         await expect(this.topAnswer).toBeVisible();
         await this.closeTopAnswer.click();
     };
- // Show SourceContent Modal
-    async showSourceContent() {
-        await expect(this.sourceContent).toBeVisible();
-        await this.hideSourceButton.click();
-    };
-    async showSourceContent2() {
-        await expect(this.sourceContent2).toBeVisible();
-        await this.hideSourceButton2.click();
-        console.log('Clicking "Hide Source" button for Activity 2');
-    };
-
-
-
-
+//  // Show SourceContent Modal
+//     async showSourceContent() {
+//         await expect(this.sourceContent).toBeVisible();
+//         await this.hideSourceButton.click();
+//     };
+//     async showSourceContent2() {
+//         await expect(this.sourceContent2).toBeVisible();
+//         await this.hideSourceButton2.click();
+//         console.log('Clicking "Hide Source" button for Activity 2');
+//     };
 
     // Show PreText Modal
     async clickPreTextButton() {

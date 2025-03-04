@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator, expect } from "@playwright/test";
 
 /**
  * Validates the activity number and returns the correct locator.
@@ -38,4 +38,17 @@ export async function clickButton(
   }
 
   await button.click();
+}
+export async function toggleSourceContent(
+  sourceContent: Locator,
+  hideSourceButton: Locator,
+  activityNumber: number
+) {
+  // Ensure the source content is visible
+  await expect(sourceContent).toBeVisible({ timeout: 5000 });
+  // Click "Hide Source" button
+  await hideSourceButton.click();
+  console.log(`Clicking "Hide Source" button for Activity ${activityNumber}`);
+  // Ensure the source content is hidden
+  await expect(sourceContent).not.toBeVisible({ timeout: 5000 });
 }
