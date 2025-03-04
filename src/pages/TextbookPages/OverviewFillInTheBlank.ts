@@ -63,6 +63,7 @@ export class OverviewFillInTheBlank extends TextbookPage {
   readonly showSourceButton3: Locator;
   readonly sourceContent3: Locator;
   readonly hideSourceButton3: Locator;
+  readonly activity3Correct: Locator;
   readonly activity3Text: Locator;
 
   // Activity 2.2.4 Fill in the Blank
@@ -115,12 +116,13 @@ export class OverviewFillInTheBlank extends TextbookPage {
     this.activity2Text = page.getByText("Activity: 2.2.2 Fill in the Blank");
 
     // Activity 2.2.3 Locators
-    this.activity3FillInput = this.activity3Container.getByRole("textbox", {name: "input area",});
+    this.activity3FillInput = this.activity3Container.getByRole("textbox", { name: "input area" });
     this.checkMeButton3 = this.activity3Container.getByRole("button", {name: "Check me",});
     this.compareButton3 = this.activity3Container.getByRole("button", {name: "Compare me",});
     this.showSourceButton3 = this.showSourceButton3 = page.locator("#fitb_casei_src_show");
     this.sourceContent3 = page.getByText('fillintheblank:: fitb_casei :casei: What is the opposite of yes? - :no: Correct');
     this.hideSourceButton3 = page.locator('#fitb_casei_src_hide');
+    this.activity3Correct = this.activity3Container.getByText('✔️ Correct.', { exact: true });
     this.activity3Text = page.getByText("Activity: 2.2.3 Fill in the Blank");
 
     // Activity 2.2.4 Locators
@@ -280,10 +282,16 @@ export class OverviewFillInTheBlank extends TextbookPage {
         } else {
             const fillInputs = [
                 this.activity1FillInput,
+                this.activity2FillInput1, // Ensure multiple input handling
                 this.activity3FillInput,
                 this.activity4FillInput,
          ];
-            await getValidatedLocator(activityNumber, fillInputs, "Fill Input").fill(input);
+         const targetInput = getValidatedLocator(activityNumber, fillInputs, "Fill Input");
+
+         await targetInput.waitFor({ state: "visible", timeout: 5000 });
+         console.log(`Locator found for Activity ${activityNumber}, attempting to fill.`);
+         await targetInput.fill(input);
+         console.log(`Successfully filled input for Activity ${activityNumber}`);
         }
     }
 

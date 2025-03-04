@@ -115,3 +115,34 @@ test("Activity 2.2.2 - Verify correct input and interactions", async ({
   await textbookPage.showSourceContent(2);
   await expect(textbookPage.sourceContent2).not.toBeVisible();
 });
+test("Fill in Activity 2.2.3 and verify Correct message", async ({ page }) => {
+  let textbookPage = new OverviewFillInTheBlank(page);
+
+  // Wait for Activity 3 to be visible
+  await textbookPage.activity3Text.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity3Text).toBeVisible();
+
+  // Fill in the blank with the correct answer (modify value as needed)
+
+  await textbookPage.activity3FillInput.highlight();
+  await textbookPage.fillInput(3, "no");
+
+  // Click "Check Me" button
+  await textbookPage.clickCheckMe(3);
+
+  // Verify the "Correct" message appears
+  await textbookPage.activity3Correct.waitFor({ timeout: 7000 });
+  await expect(textbookPage.activity3Correct).toBeVisible();
+
+  // Click "Compare Me" button
+  await textbookPage.clickCompareMe(3);
+  // Click the "X" button to close the Top Answer
+  await textbookPage.closeTopAnswerModal();
+  // Verify the Top Answer is not visible
+  await expect(textbookPage.topAnswer).not.toBeVisible();
+
+  // Click "Show Source" button
+  await textbookPage.clickShowSource(3);
+  await textbookPage.showSourceContent(3);
+  await expect(textbookPage.sourceContent3).not.toBeVisible();
+});
