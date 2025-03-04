@@ -39,10 +39,10 @@ test.describe('Previous and Next buttons', () => {
         await page.waitForLoadState('domcontentloaded');
         await expect(page.getByText('1.1. ActiveCode Examples in Python')).toBeVisible();
         await expect(page).toHaveURL('/ns/books/published/overview/ActiveCode/python.html');
-   
+
 
         
-       
+
 
     });
 });
