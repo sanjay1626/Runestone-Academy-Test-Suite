@@ -20,7 +20,7 @@ test.describe('Test Question 1 (Morning)', () => {
     test('Correct answer should yield a success message', async ({ page }) => {
         let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
         let checkButton = page.locator(textbookPage.checkButton).nth(0);
-        let successMessage = page.locator(textbookPage.q1SuccessMessage);
+        let successMessage = page.locator(textbookPage.successMessage);
         await textbookPage.q1CorrectAnswer();
         await expect(checkButton).toBeVisible();
         await checkButton.click();
@@ -36,7 +36,7 @@ test.describe('Test Question 1 (Morning)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
-        await expect(errorMessage).toContainText('wrong order')
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should yield the correct message', async ({ page }) => {
@@ -47,7 +47,7 @@ test.describe('Test Question 1 (Morning)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
-        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Empty answer should return an error message', async ({ page }) => {
@@ -58,7 +58,7 @@ test.describe('Test Question 1 (Morning)', () => {
         await expect(dropBlocksHere).toBeEmpty();
         await expect(checkButton).toBeVisible();
         await checkButton.click();
-        await expect(addMoreBlocksMessage).toContainText('Your answer is too short. Add more blocks.');
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -133,6 +133,7 @@ test.describe('Test Question 2 (Per_Person_Cost)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should return the correct message', async ({ page }) => {
@@ -143,6 +144,7 @@ test.describe('Test Question 2 (Per_Person_Cost)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Empty answer should return an error message', async ({ page }) => { 
@@ -154,6 +156,7 @@ test.describe('Test Question 2 (Per_Person_Cost)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -201,6 +204,7 @@ test.describe('Test Question 3 (Java_Countdown)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(successMessage).toBeVisible();
+        await expect(successMessage).toContainText('Perfect!');
     });
 
     test('Incorrect answer should return an error message', async ({ page }) => {
@@ -211,6 +215,7 @@ test.describe('Test Question 3 (Java_Countdown)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should return the correct message', async ({ page }) => {
@@ -221,6 +226,7 @@ test.describe('Test Question 3 (Java_Countdown)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Empty answer should return an error message', async ({ page }) => {
@@ -232,6 +238,7 @@ test.describe('Test Question 3 (Java_Countdown)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -265,8 +272,6 @@ test.describe('Test Question 3 (Java_Countdown)', () => {
         await textbookPage.q3ClickHideSourceButton();
         await expect(sourceBox).toBeHidden();
     });
-
-    //test('Help me Button test', async ({ page }) => { -- GO BACK AND FINISH THIS!
 });
 //--------------------------------------------------------------------------------------------------------------------------------------------------------//
 
@@ -280,6 +285,7 @@ test.describe('Test Question 4 (Java_Countdown_Paired)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(successMessage).toBeVisible();
+        await expect(successMessage).toContainText('Perfect!');
     });
 
     test('Incorrect answer should return an error message', async ({ page }) => {
@@ -290,6 +296,7 @@ test.describe('Test Question 4 (Java_Countdown_Paired)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should return the correct message', async ({ page }) => {
@@ -300,6 +307,7 @@ test.describe('Test Question 4 (Java_Countdown_Paired)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Empty answer should return an error message', async ({ page }) => {
@@ -311,6 +319,7 @@ test.describe('Test Question 4 (Java_Countdown_Paired)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -353,12 +362,11 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
     test('Correct answer should yield a success message', async ({ page }) => {
         let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
         let checkButton = page.locator(textbookPage.checkButton).nth(4);
-        let successMessage = page.locator(textbookPage.q5SuccessMessage);
-        await textbookPage.q5CorrectAnswer();
-        await expect(checkButton).toBeVisible();
+        await textbookPage.q5CorrectAnswer
+        await expect(checkButton).toBeVisible;
         await checkButton.click();
-        await expect(successMessage).toBeVisible();
-        await expect(successMessage).toContainText('Perfect!');
+        await expect(page.locator('#parsons-5-message')).toBeVisible;
+        await expect(page.locator('#parsons-5-message')).toContainText('Perfect!');
     }); 
 
     test('Incorrect answer should yield an error message', async ({ page }) => {
@@ -369,6 +377,7 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should yield the correct message', async ({ page }) => {
@@ -379,6 +388,7 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Empty answer should yield an error message', async ({ page }) => {
@@ -390,6 +400,7 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.');
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -437,6 +448,7 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(successMessage).toBeVisible();
+        await expect(successMessage).toContainText('Perfect!');
     });
 
     test('Incorrect answer should yield an error message', async ({ page }) => {
@@ -447,6 +459,7 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(errorMessage).toBeVisible();
+        await expect(errorMessage).toContainText('wrong order');
     });
 
     test('Incomplete answer should yield the correct message', async ({ page }) => {
@@ -457,6 +470,7 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.')
     });
 
     test('Empty answer should return an error message', async ({ page }) => {
@@ -468,6 +482,7 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await expect(checkButton).toBeVisible();
         await checkButton.click();
         await expect(addMoreBlocksMessage).toBeVisible();
+        await expect(addMoreBlocksMessage).toContainText('Add more blocks.')
     });
 
     test('Clicking resest button empties drop blocks here section', async ({ page }) => {
@@ -501,4 +516,21 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await textbookPage.q6ClickHideSourceButton();
         await expect(sourceBox).toBeHidden();
     });
-})
+
+    test('Correct answer should yield success message', async ({ page }) => {
+        let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
+        let checkButton = page.locator(textbookPage.checkButton).nth(4);
+        await page.locator('#parsons-5-block-0').dragTo(page.locator('#parsons-5-answer'),  {targetPosition: { x: 0, y: 350 }});
+        await page.locator('#parsons-5-block-1').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 178, y: 350 }});
+        await page.locator('#parsons-5-block-2').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 208, y: 350 }});
+        await page.locator('#parsons-5-block-4').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 238, y: 350 }});
+        await page.locator('#parsons-5-block-5').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 178, y: 350 }});
+        await page.locator('#parsons-5-block-6').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 0, y: 350 }});
+        await expect(checkButton).toBeVisible;
+        await checkButton.click();
+        await expect(page.locator('#parsons-5-message')).toBeVisible;
+        await expect(page.locator('#parsons-5-message')).toContainText('Perfect!');
+        
+    }); 
+});
+

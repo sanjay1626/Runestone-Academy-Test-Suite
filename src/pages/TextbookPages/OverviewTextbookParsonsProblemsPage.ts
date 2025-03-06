@@ -28,21 +28,22 @@ morningHidePretextButton = "//button[@id='ptx_morning_src_hide']"
 addMoreBlocksMessage = "//*[text()='Your answer is too short. Add more blocks.']"
 errorMessage = "//div[@class='alert alert-danger']"
 sourceBox = "//div[@class='highlight']"
+successMessage = "//*[text()='Perfect!']"
 // Morning Parsons Selectors //
-q1SuccessMessage = '#parsons-1-message'
-parsons1Block0 = "'div#parsons-1-block-0.block'"
-parsons1Block1 = "'div#parsons-1-block-1.block'"
-parsons1Block2 = "'div#parsons-1-block-2.block'"
+q1SuccessMessage = "//div[@id='parsons-1-message']"
+parsons1Block0 = "//div[@id='parsons-1-block-0']"
+parsons1Block1 = "//div[@id='parsons-1-block-1']"
+parsons1Block2 = "//div[@id='parsons-1-block-2']"
 sourceModalBox = "//div[@id='morning_src']"
 // Per_Person_Cost Parsons Selectors //
-q2SuccessMessage = '#parsons-2-message'
-parsons2Block0 = "'div#parsons-2-block-0.block'"
-parsons2Block1 = "'div#parsons-2-block-1.block'"
-parsons2Block2 = "'div#parsons-2-block-2.block'"
-parsons2Block3 = "'div#parsons-2-block-3.block'"
-parsons2Block4 = "'div#parsons-2-block-4.block'"
+q2SuccessMessage = "//div[@id='parsons-2-message']"
+parsons2Block0 = "//div[@id='parsons-2-block-0']"
+parsons2Block1 = "//div[@id='parsons-2-block-1']"
+parsons2Block2 = "//div[@id='parsons-2-block-2']"
+parsons2Block3 = "//div[@id='parsons-2-block-3']"
+parsons2Block4 = "//div[@id='parsons-2-block-4']"
 // Java_Countdown Parsons Selectors //
-q3SuccessMessage = '#parsons-3-message'
+q3SuccessMessage = "//div[@id='parsons-3-message']"
 parsons3Block0 = "//div[@id='parsons-3-block-0']"
 parsons3Block1 = "//div[@id='parsons-3-block-1']"
 parsons3Block2 = "//div[@id='parsons-3-block-2']"
@@ -52,7 +53,7 @@ parsons3Block5 = "//div[@id='parsons-3-block-5']"
 parsons3Block6 = "//div[@id='parsons-3-block-6']"
 parsons3HelpMeButton = "//button[@id='parsons-3-help']"
 // Java_Countdown_Paired Parsons Selectors //
-q4SuccessMessage = '#parsons-4-message'
+q4SuccessMessage = "//div[@id='parsons-4-message']"
 parsons4Block0 = "//div[@id='parsons-4-block-0']"
 parsons4Block1 = "//div[@id='parsons-4-block-1']"
 parsons4Block2 = "//div[@id='parsons-4-block-2']"
@@ -61,7 +62,7 @@ parsons4Block4 = "//div[@id='parsons-4-block-4']"
 parsons4Block5 = "//div[@id='parsons-4-block-5']"
 parsons4Block6 = "//div[@id='parsons-4-block-6']"
 // Java_Countdown_Paired2 Parsons Selectors //
-q5SuccessMessage = '#parsons-5-message'
+q5SuccessMessage = "//div[@id='parsons-5-message']"
 parsons5DropBlocksHere = "//div[@class='answer3']"
 parsons5Block0_Distractor = "//div[@id='parsons-5-block-0']"
 parsons5Block1 = "//div[@id='parsons-5-block-1']"
@@ -72,7 +73,7 @@ parsons5Block5 = "//div[@id='parsons-5-block-5']"
 parsons5Block6 = "//div[@id='parsons-5-block-6']"
 
 // Simple_Dag Parsons Selectors //
-q6SuccessMessage = '#parsons-6-message'
+q6SuccessMessage = "//div[@id='parsons-6-message']"
 parsons6Block0 = "//div[@id='parsons-6-block-0']"
 parsons6Block1 = "//div[@id='parsons-6-block-1']"
 parsons6Block2 = "//div[@id='parsons-6-block-2']"
@@ -105,8 +106,8 @@ async checkForParsonsProblems(){
 async q1CorrectAnswer(){
   await expect(this.page.locator(this.dropBlocksHere).nth(0)).toBeEmpty;
   await this.page.locator(this.parsons1Block0).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
-  await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
   await this.page.locator(this.parsons1Block1).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
+  await this.page.locator(this.parsons1Block2).dragTo(this.page.locator(this.dropBlocksHere).nth(0));
 }
 
 async q1IncorrectAnswer(){
