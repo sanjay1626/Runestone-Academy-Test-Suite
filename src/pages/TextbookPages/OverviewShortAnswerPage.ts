@@ -12,14 +12,17 @@ export class OverviewShortAnswerPage extends TextbookPage{
 //---Page Element Selectors
 
 //Page heading and common content
-private headingText = "section#short-answer > h1";
-private sectionNumber = "span.section-number";
+headingText = "section#short-answer > h1";
+sectionNumber = "span.section-number";
+saveButton = '.btn-success';
 
-//Text areas and buttons
-private textArea2_6_1 = '#shorta1_solution';
-private textArea2_6_2 = '#shortattach1_solution';
+//Activity 2.6.1 selectors
+textArea2_6_1 = '#shorta1_solution';
+feedback2_6_1 = 'div#shorta1_feedback';
 
-private saveButton = '.btn-success';
+//Activity 2.6.2 selectors
+textArea2_6_2 = '#shortattach1_solution';
+feedback2_6_2 = 'div#shortattach1_feedback';
 
 
 
@@ -32,25 +35,43 @@ private saveButton = '.btn-success';
     await expect(this.page.locator(this.sectionNumber)).toContainText('2.6')
   }
   
-//Action methods
-  async fillTextArea2_6_1(){
-    await this.page.locator(this.textArea2_6_1).fill("Test input");
-}
-async fillTextArea2_6_2(){
-  await this.page.locator(this.textArea2_6_2).fill("Test input");
+//2.6.1 Action methods
+async saveAnswer2_6_1(){
+  await this.page.locator(this.textArea2_6_1).fill("Test input");
+  await this.page.locator(this.saveButton).nth(0).click();
 }
 
+async fillTextArea2_6_1(){
+  await this.page.locator(this.textArea2_6_1).fill("Test input");
+}
 
 async clickSaveButton2_6_1(){
   await this.page.locator(this.saveButton).nth(0).click();
 }
+
+async blurTextArea2_6_1(){
+  await this.page.locator(this.textArea2_6_1).blur();
+}
+
+//2.6.2 Action methods
+async saveAnswer2_6_2(){
+  await this.page.locator(this.textArea2_6_2).fill("Test input");
+  await this.page.locator(this.saveButton).nth(1).click();
+}
+
+async fillTextArea2_6_2(){
+  await this.page.locator(this.textArea2_6_2).fill("Test input");
+}
+
 async clickSaveButton2_6_2(){
   await this.page.locator(this.saveButton).nth(1).click();
 }
 
+async blurTextArea2_6_2(){
+  await this.page.locator(this.textArea2_6_2).blur();
+}
+
     //---methods that could added in the future:
-    // combine fill and save methods
-    // remove focus in 2.6.1 and 2.6.2 text areas
     // getFeedbackMessage (for saved, not saved, and has been saved)
 
 }
