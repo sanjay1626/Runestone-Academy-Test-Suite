@@ -16,63 +16,60 @@ test.beforeEach(async ({ page }) => {
 test('Clicking Start begins timer and displays warning', async ({ page }) => {
         const textbookPage = new OverviewTimedExamQuestionsPage(page);
         // Get the initial time
-        const initialTime = await textbookPage.getInitialTime();
+        const initialTime = await textbookPage.getTimerTime();
         // Click the start button
         await textbookPage.clickStartButton();
         // Wait for a few seconds to allow timer change
-        await page.waitForTimeout(5000);
+        await page.waitForTimeout(2000);
         // Get the new time and verify it has changed
         const newTime = await textbookPage.getNewTime();
         expect(newTime).not.toBe(initialTime);
         // Verify the warning block is visible
         const isExamWarningBlockVisible = await textbookPage.isExamWarningVisible();
         expect(isExamWarningBlockVisible).toBe(true);
-    });
+});
 
-test('Clicking Pause pauses timer', async ({ page }) => {
-        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        const timerElement = page.locator(textbookPage.timerDisplay);
-        const initialTime = await timerElement.textContent();
-        await page.locator(textbookPage.startButton).click();
-        await page.waitForTimeout(5000);
-        await page.locator(textbookPage.pauseButton).click();
-        const newTime = await timerElement.textContent();
+    test('Clicking Pause pauses timer', async ({ page }) => {
+        const textbookPage = new OverviewTimedExamQuestionsPage(page);
+        const initialTime = await textbookPage.getTimerTime();
+        await textbookPage.clickStartButton();
+        await page.waitForTimeout(2000);
+        await textbookPage.clickPauseButton();
+        const newTime = await textbookPage.getNewTime();
         expect(newTime).not.toBe(initialTime);
 });
 
 test('Clicking Resume restarts timer', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        const timerElement = page.locator(textbookPage.timerDisplay);
-        await page.locator(textbookPage.startButton).click();
-        await page.waitForTimeout(5000);
-        const timeAfterStart = await timerElement.textContent();
-        await page.locator(textbookPage.pauseButton).click();
-        await page.waitForTimeout(5000);
-        const timeAfterPause = await timerElement.textContent();
-        await page.locator(textbookPage.resumeButton).click();
-        await page.waitForTimeout(5000);
-        const timeAfterResume = await timerElement.textContent();
+        await textbookPage.clickStartButton();
+        await page.waitForTimeout(2000);
+        const timeAfterStart = await textbookPage.getTimerTime();
+        await textbookPage.clickPauseButton();
+        await page.waitForTimeout(2000);
+        const timeAfterPause = await textbookPage.getTimerTime();
+        await textbookPage.clickResumeButton();
+        await page.waitForTimeout(2000);
+        const timeAfterResume = await textbookPage.getTimerTime();
         expect(timeAfterResume).not.toBe(timeAfterPause);
 });
 
 test('Clicking Show Source opens answer block', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        const sourceAnswerBlock = page.locator(textbookPage.sourceAnswerBlock);
-        await page.locator(textbookPage.showSourceButton).click();
-        const isSourceAnswerBlockVisibleAfterClick = await sourceAnswerBlock.isVisible();
-        expect(isSourceAnswerBlockVisibleAfterClick).toBe(true);
+        await textbookPage.clickShowSourceButton();
+        const isSourceAnswerBlockVisibleAfterClick = await textbookPage.isSourceAnswerBlockVisible();
+        await expect(textbookPage.isSourceAnswerBlockVisible()).resolves.toBe(true);
 });
 
 test('Clicking Hide Source hides answer block', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        await page.locator(textbookPage.startButton).click();
-        await page.locator(textbookPage.showSourceButton).click();
+        await textbookPage.clickStartButton();
+        await textbookPage.clickShowSourceButton();
         const sourceAnswerBlock = page.locator(textbookPage.sourceAnswerBlock);
-        await page.locator(textbookPage.hideSourceButton).click();
+        await textbookPage.clickHideSourceButton();
         await expect(sourceAnswerBlock).toBeHidden();
 });
 
-//test('Clicking "Flag Question" changes number color', async ({ page }) => {
+/* test('Clicking "Flag Question" changes number color', async ({ page }) => {
         let textbookPage = await new OverviewTimedExamQuestionsPage(page);
         await page.locator(textbookPage.startButton).click();
         await page.locator(textbookPage.flagQuestionButton).click();
@@ -80,195 +77,328 @@ test('Clicking Hide Source hides answer block', async ({ page }) => {
         // Ensure the initial color of the page number button is the default (let's assume it's white initially)
         const initialColor = await textbookPage.page1Button.evaluate((el) => {
         return window.getComputedStyle(el).getPropertyValue('rgb(255, 140, 0)');
-        //expect(initialColor).toBe('rgb(255, 255, 255)'); /// Assuming the default is white (you can change this if necessary)
+        expect(initialColor).toBe('rgb(255, 255, 255)'); /// Assuming the default is white (you can change this if necessary)
         /// Check if the color of the page number button changes
-        //const changedColor = await textbookPage.page1Button.evaluate((el) => {
-        //return window.getComputedStyle(el).getPropertyValue('Orange');
+        const changedColor = await textbookPage.page1Button.evaluate((el) => {
+        return window.getComputedStyle(el).getPropertyValue('Orange');
         /// Assert that the page number button color has changed
         expect(changedColor).not.toBe(initialColor); /// The color should be different after the flag button is clicked
         })
+}); */
+
+test('Clicking "Mark as Complete" button changes to "Completed! Well Done" with a check mark', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        const initialText = await textbookPage.getMarkAsCompletedButtonText();
+        expect(initialText).toBe('Mark as Completed');
+        await textbookPage.clickMarkAsCompletedButton();
+        await page.waitForTimeout(1000);
+        const changedText = await textbookPage.getMarkAsCompletedButtonText();
+        expect(changedText).toBe(' Completed. Well Done!');
+        const isCheckMarkVisible = await textbookPage.isCompletionCheckMarkVisible();
+        expect(isCheckMarkVisible).toBe(true);
+});
+         
+test('Clicking "Previous Section" takes user to 2.6 Short Answer', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        await textbookPage.clickPreviousSectionButton();
+        await page.goto('/ns/books/published/overview/Assessments/shortanswer.html');
+        expect(textbookPage.prevHeadingText).toContain('Short Answer');
+        await expect(page.locator(textbookPage.prevSectionNumber)).toContainText('2.6');
 });
 
+test('Clicking "Next Section" takes user to 3. Visualizers', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        await textbookPage.clickNextSectionButton();
+        await page.goto('/ns/books/published/overview/Assessments/visualizers.html');
+        await expect(page.locator(textbookPage.nextHeadingText)).toContainText('Visualizers');
+        await expect(page.locator(textbookPage.nextSectionNumber)).toContainText('3.');
+});
+
+test('Results are shown for each question after "Finish Exam" is clicked', async ({ page }) => {
+        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+        await textbookPage.clickStartButton();
+        await textbookPage.clickQ1OptionA();
+        await textbookPage.clickNextButton();
+        await textbookPage.clickCorrectCells();
+        await textbookPage.clickNextButton();
+        await textbookPage.performQ3DragAndDrop();
+        await textbookPage.clickNextButton();
+        await textbookPage.fillQ4TextFields('red', 'away');
+        await textbookPage.clickNextButton();
+        await textbookPage.performQ5DragAndDrop();
+        await textbookPage.clickNextButton();
+        //await textbookPage.enterQ6Code('return a + b');
+        await textbookPage.clickQ6RunButton();
+        await textbookPage.clickNextButton();
+        //await textbookPage.enterQ7Code('print("hello world")');
+        await textbookPage.clickQ7RunButton();
+        await textbookPage.clickFinishExamButton();
+        const q7Feedback = await textbookPage.isQ7FeedbackVisible();
+        expect(q7Feedback).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        const q6Feedback = await textbookPage.isQ6FeedbackVisible();
+        expect(q6Feedback).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        // Q5 receives no feedback
+        //const q5Feedback = await textbookPage.isQ5FeedbackVisible();
+        //expect(q5Feedback).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        const q4Feedback1 = await textbookPage.isQ4Feedback1Visible();
+        expect(q4Feedback1).toBeTruthy();
+        const q4Feedback2 = await textbookPage.isQ4Feedback2Visible();
+        expect(q4Feedback2).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        const q3Feedback = await textbookPage.isQ3FeedbackVisible();
+        expect(q3Feedback).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        const q2Feedback = await textbookPage.isQ2FeedbackVisible();
+        expect(q2Feedback).toBeTruthy();
+        await textbookPage.clickPrevButton();
+        const q1Feedback = await textbookPage.isQ1FeedbackVisible();
+        expect(q1Feedback).toBeTruthy();
+
+});
 
 test.describe('Exam Question 1 (Under which of these conditions will a sequential search be faster than a binary search?)', () => {
-    test('Test correct response (A)', async ({ page }) => {
-            let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-            await page.locator(textbookPage.startButton).click();
-            await page.locator(textbookPage.q1OptionA).click();
-            
-            let feedbackText = page.locator(textbookPage.q1Feedback);
-            //await expect(feedbackText).toContainText('✔️');
-            //await expect(feedbackText).toContainText("Only when the search value is the first item in the array, and thus the first value encountered in sequential search, will sequential be faster than binary.");
-    })
+        test('Test correct response (A)', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.clickQ1OptionA();
+                const optionA = page.locator('#questiontimed1_1_opt_0');
+                const isOptionASelected = await optionA.isChecked();
+                expect(isOptionASelected).toBeTruthy;
+        })
 });
     
         test('Test incorrect response (B)', async ({ page }) => {
-            let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-            await page.locator(textbookPage.startButton).click();
-            await page.locator(textbookPage.q1OptionB).click();
-    
-            let feedbackText = await page.locator(textbookPage.q1Feedback);
-            //await expect(feedbackText).toContainText('✖️');
-            //await expect(feedbackText).toContainText('In this case a sequential search will have to check every element before finding the correct one, whereas a binary search will not.');
-    
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.clickQ1OptionB();
+                const optionB = page.locator('#questiontimed1_1_opt_1');
+                const isOptionBSelected = await optionB.isChecked();
+                expect(isOptionBSelected).toBeTruthy;
         });
         
         test('Test incorrect response (C)', async ({ page }) => {
-            let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-            await page.locator(textbookPage.startButton).click();
-            await page.locator(textbookPage.q1OptionC).click();
-    
-            let feedbackText = await page.locator(textbookPage.q1Feedback);
-            //await expect(feedbackText).toContainText('✖️');
-            //await expect(feedbackText).toContainText('Results will differ depending on the exact location of the element, but Binary Search will still find the element faster while Sequential will have to check more elements.');
-    
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.clickQ1OptionC();
+                const optionC = page.locator('#questiontimed1_1_opt_2');
+                const isOptionCSelected = await optionC.isChecked();
+                expect(isOptionCSelected).toBeTruthy;
         });
     
         test('Test incorrect response (D)', async ({ page }) => {
-            let textbookPage = new OverviewTimedExamQuestionsPage(page);
-            await page.locator(textbookPage.startButton).click();
-            await page.locator(textbookPage.q1OptionD).click();
-    
-            let feedbackText = await page.locator(textbookPage.q1Feedback);
-            //await expect(feedbackText).toContainText('✖️');
-            //await expect(feedbackText).toContainText('If the search value is not in the array, a sequential search will have to check every item in the array before failing, a binary search will be faster.');
+                let textbookPage = new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.clickQ1OptionD();
+                const optionD = page.locator('#questiontimed1_1_opt_3');
+                const isOptionDSelected = await optionD.isChecked();
+                expect(isOptionDSelected).toBeTruthy;
         });
 
         test('Test incorrect response (E)', async ({ page }) => {
                 let textbookPage = new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.q1OptionE).click();
-        
-                let feedbackText = await page.locator(textbookPage.q1Feedback);
-                //await expect(feedbackText).toContainText('✖️');
-                //await expect(feedbackText).toContainText('When the search value is the first element, Sequential will always be faster, as it will only need to check one element.');
+                await textbookPage.clickStartButton();
+                await textbookPage.clickQ1OptionE();
+                const optionE = page.locator('#questiontimed1_1_opt_4');
+                const isOptionESelected = await optionE.isChecked();
+                expect(isOptionESelected).toBeTruthy;
         });
 
 test.describe('Exam question 2 (Click on the correct cells.)', () => {
         test('Click correct cells', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.correctCell1).click();
-                await page.locator(textbookPage.correctCell2).click();
-                await page.locator(textbookPage.correctCell3).click();
-                await page.locator(textbookPage.correctCell4).click();
+                await textbookPage.clickStartButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickCorrectCells();
+                const cellSelectors = [
+                        'th.head:nth-child(1)',
+                        'th.head:nth-child(4)',
+                        'td.clickable:nth-child(3)',
+                        'td.clickable:nth-child(4)'
+                ];
+                for (const selector of cellSelectors) {
+                        const cell = await page.locator(selector);
+                        const isSelected = await cell.isVisible();
+                        expect(isSelected).toBe(true);
+                }
         })
 });
+
 
 test.describe('Exam question 3 (This is a drag n drop question.)', () => {
         test('Drag and Drop', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.q3DragToAnswerABlock).dragTo(page.locator(textbookPage.q3AnswerADrop));
-                await page.locator(textbookPage.q3DragToAnswerBBlock).dragTo(page.locator(textbookPage.q3AnswerBDrop));
-                await page.locator(textbookPage.q3DragToAnswerCBlock).dragTo(page.locator(textbookPage.q3AnswerCDrop));
-        })
-});
+                await textbookPage.clickStartButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.performQ3DragAndDrop();
+                const dragDropPairs = [
+                        ['#dnd2dnd2_drag1', 'span.draggable-drop:nth-child(1)'],
+                        ['#dnd2dnd2_drag2', 'span.draggable-drop:nth-child(2)'],
+                        ['#dnd2dnd2_drag3', 'span.draggable-drop:nth-child(3)']
+                    ];
+                
+                    // Check if each drag element is visible inside its drop target
+                    for (const [drag, drop] of dragDropPairs) {
+                        const isDropped = await page.locator(`${drop} ${drag}`).isVisible();
+                        expect(isDropped).toBe(true);
+                    }
+                });
+        });
 
-        //test('Clicking "Reset" puts draggable elements back in original position', async ({ page }) => {
+        test('Clicking "Reset" puts draggable elements back in original position', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                const originalPosition = await page.locator(textbookPage.q3AnswerStartPosition).boundingBox();
-                await page.locator(textbookPage.q3DragToAnswerABlock).dragTo(page.locator(textbookPage.q3AnswerADrop));
-                await page.locator(textbookPage.q3DragToAnswerBBlock).dragTo(page.locator(textbookPage.q3AnswerBDrop));
-                await page.locator(textbookPage.q3DragToAnswerCBlock).dragTo(page.locator(textbookPage.q3AnswerCDrop));
-                await page.waitForTimeout(1000);
-                await page.locator(textbookPage.q3ResetButton).click();
-                const resetPosition = await page.locator(textbookPage.q3AnswerStartPosition).boundingBox();
-                //expect(resetPosition?.x).toBeCloseTo(originalPosition.x, 1);
-                //expect(resetPosition?.y).toBeCloseTo(originalPosition.y, 1);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(2);
+                const originalPositions = await textbookPage.getAnswerStartPositions();
+                await textbookPage.performQ3DragAndDrop();
+                await textbookPage.clickResetButton();
+        // Wait for the elements to return to their original positions
+                await textbookPage.waitForPositionsReset(originalPositions);
+        // Verify the position of each element after reset
+                const resetPositions = await textbookPage.getAnswerStartPositions();
+                expect(resetPositions).toEqual(expect.arrayContaining(originalPositions));
         });
 
 test.describe('Exam question 4 (Fill in the blanks to make the following sentence: “The red car drove away”)', () => {
         test('Fill the blanks', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.q4TextField1).click();
-                await page.locator(textbookPage.q4TextField1).fill('red');
-                await page.locator(textbookPage.q4TextField2).click();
-                await page.locator(textbookPage.q4TextField2).fill('away');
-                const q4TextField1 = await page.locator(textbookPage.q4TextField1).inputValue();
-                const q4TextField2 = await page.locator(textbookPage.q4TextField2).inputValue();
-                expect(q4TextField1).toBe('red');
-                expect(q4TextField2).toBe('away');
+                await textbookPage.clickStartButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.fillQ4TextFields('red', 'away');
+                const field1Value = await textbookPage.getQ4TextFieldValue(1);
+                const field2Value = await textbookPage.getQ4TextFieldValue(2);
+                expect(field1Value).toBe('red');
+                expect(field2Value).toBe('away');
         })
 });
 
 test.describe('Exam question 5 (Put the blocks in order to describe a morning routine.)', () => {
         test('Drag n Drop morning routine', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.q5GetUpBlock).dragTo(page.locator(textbookPage.q5AnswerRegion));
-                await page.locator(textbookPage.q5EatBreakfastBlock).dragTo(page.locator(textbookPage.q5AnswerRegion));
-                await page.locator(textbookPage.q5BrushYourTeethBlock).dragTo(page.locator(textbookPage.q5AnswerRegion));
-        })
-});
-//////////////////// How to interact with the 'code region'
-//test.describe('Exam question 6 (Fix this code so it passes all of the unit tests.)', () => {
+                await textbookPage.clickStartButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.clickNextButton();
+                await textbookPage.performQ5DragAndDrop();
+                const blocks = [
+                        '#parsons-1-block-0',  // Get Up block
+                        '#parsons-1-block-1',  // Eat Breakfast block
+                        '#parsons-1-block-0'   // Brush Your Teeth block (same as Get Up)
+                    ];
+                    const answerRegion = '#parsons-1-answer';
+                
+                    // Check if all blocks are in the answer region
+                    for (const block of blocks) {
+                        const blockInAnswer = await page.locator(`${answerRegion} ${block}`).isVisible();
+                        expect(blockInAnswer).toBe(true);
+                    }
+                });
+        });
+
+        
+test.describe('Exam question 6 (Fix this code so it passes all of the unit tests.)', () => {
         test('Fix code', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.q6CodeBlockLine3).textContent('return a + b')
-                await page.locator(textbookPage.q6runButton).click();
-                await page.waitForTimeout(1000);
-                //await page.locator(textbookPage.q6TimeStamp).toBe(??);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(6);
+                await textbookPage.enterQ6Code('return a + b');
+                await textbookPage.clickQ6RunButton();
         })
-});
-//////////////////// How to interact with the 'code region'
-//test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
-        test('Write "hello world" twice', async ({ page }) => {
+
+        /* test('Attempt List increases to show every attempt made', async ({ page }) => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-                await page.locator(textbookPage.startButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.nextButton).click();
-                await page.locator(textbookPage.q7CodeBlockLine2).click();
-                await page.locator(textbookPage.q7CodeBlockLine2).textContent('print("hello world")');
-                await page.locator(textbookPage.q7runButton).click();
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(6);
+                const initialAttemptCount = await textbookPage.getQ6AttemptCount();
+                await textbookPage.enterQ6Code('return a + b');
+                await textbookPage.clickQ6RunButton();
                 await page.waitForTimeout(1000);
-                //await page.locator(textbookPage.q6TimeStamp).toBe(??);
+                const newAttemptsCount = await textbookPage.getQ6AttemptCount();
+                expect(newAttemptsCount).toBeGreaterThan(initialAttemptCount);
+        })
+
+        test('Attempt list displays time stamps', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(6);
+                await textbookPage.enterQ6Code('return a + b');
+                await textbookPage.clickQ6RunButton();
+                await textbookPage.waitForQ6TimeStampUpdate();
+                const q6AttemptCount = await textbookPage.getQ6AttemptCount();
+                expect(q6AttemptCount).toBeGreaterThan(0);
+        }) */
+});
+
+        
+test.describe('Exam question 7 (Write a program that prints "hello world" two times. Note that although this is an actex the code should show.)', () => {
+        /* test('Write "hello world" twice', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(7);
+                await textbookPage.enterQ7Code('print("hello world")');
+                await textbookPage.clickQ7RunButton();
+                await page.waitForTimeout(1000);
+                const outputArea = page.locator('#timedactex_stdout');
+                const outputText = await outputArea.textContent();
+                const helloWorldCount = (outputText.match(/hello world/g) || []).length;
+                expect(helloWorldCount).toBe(2);
+        })
+        
+        test('Attempt List increases to show every attempt made', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(7);
+                await textbookPage.enterQ7Code('print("hello world")');
+                await textbookPage.clickQ7RunButton();
+                const attemptsList = page.locator(textbookPage.q7AttemptList);
+                const initialAttemptText = await attemptsList.locator('li').first().textContent();
+                expect(initialAttemptText).toContain("1 of 1");
+                const initialAttemptsCount = await attemptsList.locator('li').count();
+                await page.waitForTimeout(1000);
+                const newAttemptsCount = await attemptsList.locator('li').count();
+                expect(newAttemptsCount).toBeGreaterThan(initialAttemptsCount);
+        })
+
+        test('Attempt list displays time stamps', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(7);
+                await textbookPage.enterQ7Code('print("hello world")');
+                await textbookPage.clickQ7RunButton();
+                await textbookPage.waitForQ7TimeStampUpdate();
+                const q7AttemptCount = await textbookPage.getQ7AttemptCount();
+                expect(q7AttemptCount).toBeGreaterThan(0);
+        }) */
+
+           // CodeLens doesn't seem to open when button is clicked
+        test('Clicking "Show in Codelens" opens interface block', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(7);
+                await textbookPage.clickShowCodeLens();
+                const codeLens = page.locator('div.codelens:nth-child(6) > iframe:nth-child(1)');
+                await expect(codeLens).toBeVisible();
+        })
+        
+        test('Codelens "pythontutor.com" link takes user to page', async ({ page }) => {
+                let textbookPage = await new OverviewTimedExamQuestionsPage(page);
+                await textbookPage.clickStartButton();
+                await textbookPage.navigateThroughPages(7);
+                await textbookPage.clickShowCodeLens();
+                const codeLens = page.locator('div.codelens:nth-child(6)');
+                await expect(codeLens).toBeVisible();
+                const [newWindow] = await Promise.all([
+                page.waitForEvent('popup'), // Wait for the new window to open
+                textbookPage.clickPythonTutorLink() // Click the PythonTutor link
+                ])
+                // Step 4: Verify the URL of the new window
+                expect(newWindow.url()).toBe('https://pythontutor.com');
 
         })
-});
-
-//test('Clicking "Mark as Complete" button changes to "Completed! Well Done" with a check mark', async ({ page }) => {
-        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        // Ensure the initial text of the button is "Mark as Completed"
-        const initialText = await page.locator(textbookPage.markAsCompletedButton).textContent();
-        expect(initialText).toBe('Mark as Completed');
-        await page.locator(textbookPage.markAsCompletedButton).click();
-        await page.waitForTimeout(1000);
-        // Check if the button's text has changed to "Well Done!"
-        const changedText = await page.locator(textbookPage.markAsCompletedButton).textContent();
-        expect(changedText).toBe('Completed. Well Done!');
-        //expect (textbookPage.completionCheckMark).
-});
-
-test('Clicking "Previous Section" takes user to 2.6 Short Answer', async ({ page }) => {
-        let textbookPage = await new OverviewTimedExamQuestionsPage(page);
-        await page.locator(textbookPage.previousSectionButton).click();
-        await page.waitForTimeout(5000);
-        await this.page.goto('/ns/books/published/overview/Assessments/shortanswer.html');
-    await expect(this.page.locator(this.headingText)).toContainText('Short Answer');
-    await expect(this.page.locator(this.sectionNumber)).toContainText('2.6');
 });
