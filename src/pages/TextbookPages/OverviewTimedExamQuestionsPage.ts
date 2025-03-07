@@ -110,9 +110,9 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
   this.headingText = 'section#timed-exam-questions > h1';
   this.chapterOverview = 'section#timed-exam-questions p'
   this.sectionNumber = '//span[@class="section-number"]';
-  this.prevHeadingText = '.headerlink';
+  this.prevHeadingText = 'Short Answer';
   this.prevSectionNumber = '.section-number';
-  this.nextHeadingText = '#visualizers > h1:nth-child(1)';
+  this.nextHeadingText = 'Visualizers';
   this.nextSectionNumber = '.section-number';
 
   this.page1Button = "#pageNums > ul:nth-child(1) > li:nth-child(1)";
