@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await textbookPage.goToShortAnswerPage();
 });
 
-test.describe('Test Short Answer page elements', () => {
+test.describe('Test Save Function', () => {
     test('User enters and saves an answer', async ({ page }) => {
         let textbookPage = new OverviewShortAnswerPage(page);
         //  When: I enter an answer in the 2.6.1 text area
@@ -76,7 +76,7 @@ test.describe('Test Short Answer page elements', () => {
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your current saved answer is shown above.");
     });
 
-    test('User saves an answer and update it', async ({ page }) => {
+    test('Test User saves an answer and update it', async ({ page }) => {
         let textbookPage = new OverviewShortAnswerPage(page);
         //  When: I enter an answer and save in the 2.6.1 text area
         await textbookPage.saveAnswer2_6_1();
@@ -123,8 +123,48 @@ test.describe('Test Short Answer page elements', () => {
         //  Then: I should see a message informing the answer has been saved
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has not been saved yet!");
     });
+});
 
+test.describe('Test Other Page Elements', () => {
+    test('User clicks the Source button', async ({ page }) => {
+        //  When: I click the "Show Source" button
+        await page.locator('#shorta1_src_show').click();
+        //  Then: I should see the source section
+        await expect(page.locator('div#shorta1_src div.highlight')).toContainText(" shorta1 You can ask your students to answer reflective questions or short essays in the box provided. ");
+        //  And: I should see the "Hide Source" button
+        await expect(page.locator('#shorta1_src_hide')).toContainText("Hide Source");
 
+        //  When: I click the "Hide Source" button
+        await page.locator('#shorta1_src_hide').click();
+        //  Then: I should not see the source section
+        await expect(page.locator('div#shorta1_src div.highlight')).toBeHidden();
+        //  And: I should see the "Show Source" button
+        await expect(page.locator('#shorta1_src_show')).toContainText("Show Source");  
+    });
+
+    test('User clicks the PreTeXt button', async ({ page }) => {
+        let textbookPage = new OverviewShortAnswerPage(page);
+        //  When: I click the "Show PreTeXt" button
+        await page.locator('#ptx_shorta_src_show').click();
+        //  Then: I should see the pretext section
+        await expect(page.locator('div#ptx_shorta_src div.highlight')).toBeVisible(); //This assertion could be improved by using toCntainText    
+        //  And: I should see the "Hide PreTeXt" button
+        await expect(page.locator('#ptx_shorta_src_hide')).toContainText("Hide PreTeXt");
+
+        //  When: I click the "Hide PreTeXt" button
+        await page.locator('#ptx_shorta_src_hide').click();
+        //  Then: I should not see the pretext section
+        await expect(page.locator('div#ptx_shorta_src div.highlight')).toBeHidden();
+        //  And: I should see the "Show PreTeXt" button
+        await expect(page.locator('#ptx_shorta_src_show')).toContainText("Show PreTeXt");  
+    });
+
+    test('User sees the Choose File button', async ({ page }) => {
+//  ONLY tested for its visibility because a local file picker does not appear in the DOM
+        //  Then: I see the Choose File button
+        await expect(page.locator('#shortattach1_fileme')).toBeVisible();
+        await expect(page.locator('#shortattach1_fileme')).toBeEnabled();  
+    });
 });
 
 
