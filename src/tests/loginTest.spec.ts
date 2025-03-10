@@ -3,13 +3,12 @@ import { LoginPage } from '../pages/loginPage';
 import { testData } from '../utils/testData';
 import {test,expect } from '@playwright/test';
 
+
 test.beforeEach(async ({ page }) => {
   console.log(`Running ${test.info().title}`);
   await page.goto('/');
 
 });
-
-
 
 
 test.describe('Login and Login Page Tests', () => {

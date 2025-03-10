@@ -11,10 +11,10 @@ export class CourseBuildPage {
   private institution = '#institution';
   private state = '#state';
   private courseLevel = '#courselevel';
-  private courseBookOverview = 'input[name="courseBook"][value="overview"]';
-  private projectNameInput = '#randomCourse';
-  private logInRequirementsCheckbox = '#loginreq';
-  private makeMeInstructorCheckbox = '#instructor';
+  private courseBookOverview = 'input[type="radio"][name="coursetype"][value="overview"]';
+  private projectNameInput = '#projectname';
+  private logInRequirementsCheckbox = 'input[type="checkbox"][name="instructor"][value="yes"]';
+  private makeMeInstructorCheckbox = 'input[type="checkbox"][name="instructor"][value="yes"]';
   private startDateInput = '#startdate';
   private submitButton = 'input.btn.btn-default';
   private courseTitleHeader = 'h1';
@@ -29,51 +29,21 @@ export class CourseBuildPage {
   }
 
 
-  // New function to set institution
-  async setInstitution(institution: string) {
-    await this.page.locator(this.institution).fill(institution);
-  }
+  async completeBuildCourseForm(course: Course){
+    // Completes the signup form with information from the passed user object and clicks Sign Up
+    // Does NOT poll to see result, as this will be handled by the test (testing for success or error message)
 
-  // New function to set state
-  async setState(state: string) {
-    await this.page.locator(this.state).selectOption({ value: state });
-  }
-
-  // New function to set course level
-  async setCourseLevel(level: string) {
-    await this.page.locator(this.courseLevel).selectOption({ value: level });
-  }
-
-  // New function to set course type to "overview"
-  async setCourseType() {
+    await this.page.locator(this.institution).fill(course.institution);
+    await this.page.locator(this.state).selectOption(course.state);
+    await this.page.locator(this.courseLevel).selectOption(course.courseLevel);
     await this.page.locator(this.courseBookOverview).click();
-  }
-
-  //Function to build a random course
-
-
-
-
-  // New function to set a random course name 
-  async setProjectName(projectName: string) {
-    await this.page.locator(this.projectNameInput).fill(projectName);
-  }
-
-
-  // New function to set the start date
-  async setStartDate(date: string) {
-    await this.page.locator(this.startDateInput).click();
-    await this.page.locator(`td.day[data-date="${date}"]`).waitFor({ state: 'visible' });
-    await this.page.locator(`td.day[data-date="${date}"]`).click();
-  }
-
-  // New function to submit the form
-  async submitForm() {
+    await this.page.locator(this.projectNameInput).fill(course.courseName);
+    await this.page.locator(this.logInRequirementsCheckbox).click();
+    await this.page.locator(this.makeMeInstructorCheckbox).click();
+    await this.page.locator(this.startDateInput).fill(course.startDate);
     await this.page.locator(this.submitButton).click();
+    }
   }
-
-  // New function to verify the course title in the header
-  async verifyCourseTitle(expectedTitle: string) {
-    await expect(this.page.locator(this.courseTitleHeader)).toHaveText(expectedTitle);
-  }
-}
+  
+    
+  
