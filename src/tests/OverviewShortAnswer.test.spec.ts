@@ -26,6 +26,7 @@ test.describe('Test Save Function', () => {
         //  And: I save the answer
         await textbookPage.clickSaveButton2_6_1();
         //  Then: The answer should be saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
         
         //  When: I enter an answer in the 2.6.2 text area
@@ -33,6 +34,7 @@ test.describe('Test Save Function', () => {
         //  And: I save the answer
         await textbookPage.clickSaveButton2_6_2();
         //  Then: The answer should be saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has been saved.");
     });
 
@@ -43,6 +45,7 @@ test.describe('Test Save Function', () => {
         //  But: I do not click the save button and remove the focus
         await textbookPage.blurTextArea2_6_1();
         //  Then: I should see an alert message informing that the answer has not been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has not been saved yet!");
         
         //  When: I enter an answer in the 2.6.2 text area
@@ -50,6 +53,7 @@ test.describe('Test Save Function', () => {
         //  But: I do not click the save button and remove the focus
         await textbookPage.blurTextArea2_6_2();
         //  Then: I should see an alert message informing that the answer has not been saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has not been saved yet!");
     });
 
@@ -59,11 +63,13 @@ test.describe('Test Save Function', () => {
         //  When: I enter an answer in the 2.6.1 text area and save
         await textbookPage.saveAnswer2_6_1();
         //  Then : I see the save confirmation message
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
         
         //  When: I enter an answer in the 2.6.2 text area and save
         await textbookPage.saveAnswer2_6_2();
         //  Then: I see the save confirmation message
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has been saved.");
 
         //  When: I leave the 2.6 Short Answer page
@@ -72,7 +78,9 @@ test.describe('Test Save Function', () => {
         await textbookPage.goToShortAnswerPage();
 
         //  Then: I should see a message informing the answer has been saved for 2.6.1 and 2.6.2
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your current saved answer is shown above.");
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your current saved answer is shown above.");
     });
 
@@ -81,21 +89,25 @@ test.describe('Test Save Function', () => {
         //  When: I enter an answer and save in the 2.6.1 text area
         await textbookPage.saveAnswer2_6_1();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
         //  When: I update the answer and save again
         await page.locator(textbookPage.textArea2_6_1).fill("Updated answer");
         await textbookPage.clickSaveButton2_6_1();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
 
         //  When: I enter an answer and save in the 2.6.2 text area
         await textbookPage.saveAnswer2_6_2();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has been saved.");
         //  When: I update the answer and save again
         await page.locator(textbookPage.textArea2_6_2).fill("Updated answer");
         await textbookPage.clickSaveButton2_6_2();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has been saved.");
     });
       
@@ -104,23 +116,27 @@ test.describe('Test Save Function', () => {
         //  When: I enter an answer and save in the 2.6.1 text area
         await textbookPage.saveAnswer2_6_1();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
         //  When: I update the answer
         await page.locator(textbookPage.textArea2_6_1).fill("Updated answer");
         //  But: I do not save and click anywhere on the screen (remove focus)
         await textbookPage.blurTextArea2_6_1();
         //  Then: I should see a message informing the answer has not been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has not been saved yet!");
 
         //  When: I enter an answer and save in the 2.6.2 text area
         await textbookPage.saveAnswer2_6_2();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has been saved.");
         //  When: I update the answer
         await page.locator(textbookPage.textArea2_6_2).fill("Updated answer");
         //  But: I do not save and click anywhere on the screen (remove focus)
         await textbookPage.blurTextArea2_6_2();
         //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_2)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_2)).toContainText("Your answer has not been saved yet!");
     });
 });
@@ -128,10 +144,13 @@ test.describe('Test Save Function', () => {
 test.describe('Test Other Page Elements', () => {
     test('User clicks the Source button', async ({ page }) => {
         //  When: I click the "Show Source" button
+        await expect(page.locator('#shorta1_src_show')).toContainText("Show Source");
         await page.locator('#shorta1_src_show').click();
         //  Then: I should see the source section
+        await expect(page.locator('div#shorta1_src div.highlight')).toBeVisible();
         await expect(page.locator('div#shorta1_src div.highlight')).toContainText(" shorta1 You can ask your students to answer reflective questions or short essays in the box provided. ");
         //  And: I should see the "Hide Source" button
+        await expect(page.locator('#shorta1_src_hide')).toBeVisible();
         await expect(page.locator('#shorta1_src_hide')).toContainText("Hide Source");
 
         //  When: I click the "Hide Source" button
@@ -139,16 +158,19 @@ test.describe('Test Other Page Elements', () => {
         //  Then: I should not see the source section
         await expect(page.locator('div#shorta1_src div.highlight')).toBeHidden();
         //  And: I should see the "Show Source" button
+        await expect(page.locator('#shorta1_src_show')).toBeVisible();
         await expect(page.locator('#shorta1_src_show')).toContainText("Show Source");  
     });
 
     test('User clicks the PreTeXt button', async ({ page }) => {
         let textbookPage = new OverviewShortAnswerPage(page);
         //  When: I click the "Show PreTeXt" button
+        await expect(page.locator('#ptx_shorta_src_show')).toContainText("Show PreTeXt");
         await page.locator('#ptx_shorta_src_show').click();
         //  Then: I should see the pretext section
-        await expect(page.locator('div#ptx_shorta_src div.highlight')).toBeVisible(); //This assertion could be improved by using toCntainText    
+        await expect(page.locator('div#ptx_shorta_src div.highlight')).toBeVisible(); //This assertion could be improved by using .toContainText method    
         //  And: I should see the "Hide PreTeXt" button
+        await expect(page.locator('#ptx_shorta_src_hide')).toBeVisible();
         await expect(page.locator('#ptx_shorta_src_hide')).toContainText("Hide PreTeXt");
 
         //  When: I click the "Hide PreTeXt" button
@@ -156,20 +178,54 @@ test.describe('Test Other Page Elements', () => {
         //  Then: I should not see the pretext section
         await expect(page.locator('div#ptx_shorta_src div.highlight')).toBeHidden();
         //  And: I should see the "Show PreTeXt" button
+        await expect(page.locator('#ptx_shorta_src_show')).toBeVisible();
         await expect(page.locator('#ptx_shorta_src_show')).toContainText("Show PreTeXt");  
     });
 
-    test('User sees the Choose File button', async ({ page }) => {
+    test('User sees the "Choose File" button', async ({ page }) => {
 //  ONLY tested for its visibility because a local file picker does not appear in the DOM
-        //  Then: I see the Choose File button
+        //  Then: I should see the Choose File button
         await expect(page.locator('#shortattach1_fileme')).toBeVisible();
-        await expect(page.locator('#shortattach1_fileme')).toBeEnabled();  
+        await expect(page.locator('#shortattach1_fileme')).toBeEnabled();
+    });
+
+    test('User clicks the "Mark as Completed" button', async ({ page }) => {
+        //  When: I click the orange "Mark as Completed" button
+        await expect(page.locator('.buttonAskCompletion')).toContainText("Mark as Completed");  //assertion to confirm the color of the button could be added
+        await page.locator('.buttonAskCompletion').click();
+        //  Then: I should see the green "Completed! Well done!" button
+        await expect(page.locator('.buttonConfirmCompletion')).toBeVisible();
+        await expect(page.locator('.buttonConfirmCompletion')).toContainText(" Completed. Well Done!"); //assertion to confirm the color of the button could be added
+        
+        //  When: I click the "Completed! Well done!" button
+        await page.locator('.buttonConfirmCompletion').click();
+        //  Then: I should see the "Mark as Completed" button
+        await expect(page.locator('.buttonAskCompletion')).toBeVisible();
+        await expect(page.locator('.buttonAskCompletion')).toContainText("Mark as Completed");
     });
 });
 
 
 test.describe('Test Short Answer page text areas', () => {
-    test('User can add and save a minimum and maximum amount of characters (1 to 524,222).', async ({ page }) => {
+    test('User leaves the free text box empty and save', async ({ page }) => {
         let textbookPage = await new OverviewShortAnswerPage(page);
+        //  When: I leave the text area 2.6.1 empty
+        await page.locator(textbookPage.textArea2_6_1).fill("");
+        //  And: I click the save button
+        await textbookPage.clickSaveButton2_6_1();
+        //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+        await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+
     });
+
+    // test('User leaves the free text box empty and save', async ({ page }) => {
+    //     let textbookPage = await new OverviewShortAnswerPage(page);
+        
+    //     const longText = 'A'.repeat(5);  // Generate 524,222 characters
+    //     await page.locator(textbookPage.textArea2_6_1).fill(longText); // Fill the text area 2.6.1
+    //     // Verify the text was entered correctly
+    //     await expect(page.locator(textbookPage.textArea2_6_1)).toHaveValue(longText);
+
+    // });
 });
