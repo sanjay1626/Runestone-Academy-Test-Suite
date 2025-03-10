@@ -69,15 +69,14 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
     //Question 4
   q4TextField1: string;
   q4TextField2: string;
-  q4Feedback1: string;
-  q4Feedback2: string;
+  q4Feedback: string;
   
     //Question 5
   q5GetUpBlock: string;
   q5EatBreakfastBlock: string;
   q5BrushYourTeethBlock: string;
   q5AnswerRegion: string;
-  //q5Feedback: string;
+  q5Feedback: string;
 
     //Question 6
   q6CodeMirrorLines: string;
@@ -95,7 +94,7 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
   q7CodeLensBlock: string;
   q7HideCodeLens: string;
   q7AttemptList: string;
-  q7runButton: string;
+  q7RunButton: string;
   q7TimeStamp: string;
   pythonTutorLink: string;
   editCodeLink: string;
@@ -173,15 +172,14 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
     //Question 4
   this.q4TextField1 = "input.form:nth-child(1)";
   this.q4TextField2 = "input.form:nth-child(2)";
-  this.q4Feedback1 = "#fill1412_feedback > ul:nth-child(1) > li:nth-child(1)";
-  this.q4Feedback2 = "#fill1412_feedback > ul:nth-child(1) > li:nth-child(2)";
+  this.q4Feedback = "#fill1412_feedback";
 
     //Question 5
   this.q5GetUpBlock = "#parsons-1-block-0";
   this.q5EatBreakfastBlock = "#parsons-1-block-1";
   this.q5BrushYourTeethBlock = "#parsons-1-block-0";
   this.q5AnswerRegion = "#parsons-1-answer";
-  //this.q5Feedback = "";
+  this.q5Feedback = "";
   
     //Question 6
   this.q6CodeMirrorLines = ".CodeMirror-lines";
@@ -191,7 +189,7 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
   this.q6TimeStamp = "#timedactive > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2)";
   this.q6CodeCoach = "div.alert:nth-child(4)";
   this.q6ErrorTextBlock = "#timedactive_errinfo";
-  this.q6Feedback = "div.unittest-results:nth-child(7)";
+  this.q6Feedback = "#timedactive_stdout";
 
     //Question7
   this.q7CodeBlock = "div.ac_code_div:nth-child(3) > div:nth-child(1) > div:nth-child(1) > textarea:nth-child(1)";
@@ -199,7 +197,7 @@ export class OverviewTimedExamQuestionsPage extends TextbookPage{
   this.q7CodeLensBlock = 'div.codelens:nth-child(6) > iframe:nth-child(1)';
   this.q7HideCodeLens = "button.ac_opt:nth-child(4)";
   this.q7AttemptList = "#timedactex > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > a:nth-child(1)";
-  this.q7runButton = "#timedactex > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)";
+  this.q7RunButton = "#timedactex > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)";
   this.q7TimeStamp = "#timedactex > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2)";
   this.pythonTutorLink = "#creditsPane > a:nth-child(1)";
   this.editCodeLink = "#editBtn";
@@ -341,7 +339,9 @@ async isOptionESelected() {
 }
 
 async isQ1FeedbackVisible() {
-  return await this.page.locator(this.q1Feedback).isVisible();
+  const feedbackLocator = this.page.locator('#questiontimed1_1_eachFeedback_0');
+  const feedbackText = await feedbackLocator.innerText();
+  return feedbackText.includes('A. Only when the search value...');
 }
 
   //Question 2
@@ -353,7 +353,9 @@ async clickCorrectCells() {
 }
 
 async isQ2FeedbackVisible() {
-  return await this.page.locator(this.q2Feedback).isVisible();
+  const feedbackLocator = this.page.locator('div.alert:nth-child(6)');
+  const feedbackText = await feedbackLocator.innerText();
+  return feedbackText.includes('You are Correct!');
 }
 
   //Question 3
@@ -400,9 +402,10 @@ async waitForPositionsReset(originalPositions: any[]): Promise<void> {
   }
 }
 
-
 async isQ3FeedbackVisible() {
-  return await this.page.locator(this.q3Feedback).isVisible();
+  const feedbackLocator = this.page.locator('#dnd2_feedback');
+  const feedbackText = await feedbackLocator.innerText();
+  return feedbackText.includes('You are correct!');
 }
 
   //Question 4
@@ -419,12 +422,10 @@ async getQ4TextFieldValue(fieldNumber: number) {
   return await this.page.locator(field).inputValue();
 }
 
-async isQ4Feedback1Visible() {
-  return await this.page.locator(this.q4Feedback1).isVisible();
-}
-
-async isQ4Feedback2Visible() {
-  return await this.page.locator(this.q4Feedback2).isVisible();
+async isQ4FeedbackVisible() {
+  const feedbackLocator = this.page.locator('#fill1412_feedback');
+  const feedbackText = await feedbackLocator.innerText();
+  return feedbackText.includes('Correct');
 }
 
   //Question 5
@@ -434,20 +435,21 @@ async performQ5DragAndDrop() {
   await this.page.locator(this.q5BrushYourTeethBlock).dragTo(this.page.locator(this.q5AnswerRegion));
 }
 
-/* async isQ5FeedbackVisible() {
+async isQ5FeedbackVisible() {
   return await this.page.locator(this.q5Feedback).isVisible();
-} */
+}
 
   //Question 6
 async enterQ6Code(code: string) {
+  await expect(this.page.locator('.CodeMirror-lines').nth(0)).toBeVisible();
   await this.page.locator('.CodeMirror-lines').nth(0).click();
   await this.page.keyboard.press('Control+A');
   await this.page.keyboard.press('Backspace');
-  await this.page.locator('.CodeMirror textarea').nth(0).fill('def add(a,b)\n   return a+b');
+  await this.page.locator('.CodeMirror textarea').nth(0).fill(code);
 }
 
 async clickQ6RunButton() {
-  await this.page.locator(this.q6RunButton).click();
+  await this.page.locator('button', { hasText: 'Run' }).nth(0).click();
   await this.page.waitForTimeout(1000);
 }
 
@@ -455,9 +457,26 @@ async waitForQ6TimeStampUpdate(_timeout = 1000) {
   return await this.page.locator(this.q6TimeStamp).isVisible;
 }
 
-async getQ6AttemptCount() {
-  const attemptList = this.page.locator(this.q6TimeStamp);
-  return await attemptList.locator('li').count();
+async getQ6InitialAttemptCount() {
+  const attemptList = await this.page.locator('#timedactive > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2)').textContent();
+  console.log(`Attempt list = ${attemptList}`);
+  if(attemptList){
+    const substring = attemptList.split(" - ");
+    const numbers = substring[1].match(/\d+/g)?.map(Number) || [];
+    return numbers;
+  }
+  return [0];
+}
+
+async getQ6SubsequentAttemptCount() {
+  const attemptList = await this.page.locator('//*[@id="timedactive"]/div/div[2]/div/span').textContent();
+  console.log(`Attempt list = ${attemptList}`);
+  if(attemptList){
+    const substring = attemptList.split(" - ");
+    const numbers = substring[1].match(/\d+/g)?.map(Number) || [];
+    return numbers;
+  }
+  return [0];
 }
 
 async isQ6FeedbackVisible() {
@@ -471,7 +490,7 @@ async enterQ7Code(code: string) {
 }
 
 async clickQ7RunButton() {
-  await this.page.locator(this.q7runButton).click();
+  await this.page.locator(this.q7RunButton).click();
   await this.page.waitForTimeout(1000);
 }
 
@@ -479,9 +498,26 @@ async waitForQ7TimeStampUpdate(timeout = 1000) {
   return await this.page.locator(this.q6TimeStamp).isVisible;
 }
 
-async getQ7AttemptCount() {
-  const attemptsList = this.page.locator(this.q7AttemptList);
-  return await attemptsList.locator('li').count();
+async getQ7InitialAttemptCount() {
+  const attemptList = await this.page.locator('#timedactex > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > span:nth-child(2)').textContent();
+  console.log(`Attempt list = ${attemptList}`);
+  if(attemptList){
+    const substring = attemptList.split(" - ");
+    const numbers = substring[1].match(/\d+/g)?.map(Number) || [];
+    return numbers;
+  }
+  return [0];
+}
+
+async getQ7SubsequentAttemptCount() {
+  const attemptList = await this.page.locator('//*[@id="timedactex"]/div/div[2]/div/span').textContent();
+  console.log(`Attempt list = ${attemptList}`);
+  if(attemptList){
+    const substring = attemptList.split(" - ");
+    const numbers = substring[1].match(/\d+/g)?.map(Number) || [];
+    return numbers;
+  }
+  return [0];
 }
 
 async clickShowCodeLens() {
