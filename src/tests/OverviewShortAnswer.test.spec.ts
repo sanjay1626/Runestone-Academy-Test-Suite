@@ -216,16 +216,55 @@ test.describe('Test Short Answer page text areas', () => {
         //  Then: I should see a message informing the answer has been saved
         await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
         await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-
     });
 
-    // test('User leaves the free text box empty and save', async ({ page }) => {
-    //     let textbookPage = await new OverviewShortAnswerPage(page);
-        
-    //     const longText = 'A'.repeat(5);  // Generate 524,222 characters
-    //     await page.locator(textbookPage.textArea2_6_1).fill(longText); // Fill the text area 2.6.1
-    //     // Verify the text was entered correctly
-    //     await expect(page.locator(textbookPage.textArea2_6_1)).toHaveValue(longText);
+    test('User enters 1 character in the text area', async ({ page }) => {
+        let textbookPage = await new OverviewShortAnswerPage(page);
+        //  When: I enter 1 character in the text area 2.6.1
+        await page.locator(textbookPage.textArea2_6_1).fill("A");
+        //  And: I click the save button
+        await textbookPage.clickSaveButton2_6_1();
+        //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+        await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+    });
 
-    // });
+    test('User enters 100,000 characters in the text area', async ({ page }) => {
+        let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I enter 100,000 characters in the text area 2.6.1
+            const longText = 'A'.repeat(100000);
+            await page.locator(textbookPage.textArea2_6_1).fill(longText);
+            //  And: I click the save button
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+        });
+
+    test('User enters 1,000,000 characters in the text area', async ({ page }) => {
+    let textbookPage = await new OverviewShortAnswerPage(page);
+        //  When: I enter 1,000,000 characters in the text area 2.6.1
+        const longText = 'A'.repeat(1000000);
+        await page.locator(textbookPage.textArea2_6_1).fill(longText);
+        //  And: I click the save button
+        await textbookPage.clickSaveButton2_6_1();
+        //  Then: I should see a message informing the answer has been saved
+        await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+        await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+    });
+
+    test('User enters 10,000,000 characters in the text area', async ({ page }) => {
+        let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I enter 10,000,000 characters in the text area 2.6.1
+            const longText = 'A'.repeat(10000000);
+            await page.locator(textbookPage.textArea2_6_1).fill(longText);
+            //  And: I click the save button
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+        });
+
+    
+
 });
