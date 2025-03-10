@@ -15,6 +15,17 @@ export class OverviewShortAnswerPage extends TextbookPage{
 headingText = "section#short-answer > h1";
 sectionNumber = "span.section-number";
 saveButton = '.btn-success';
+showSourceButton = '#shorta1_src_show';
+hideSourceButton = '#shorta1_src_hide';
+sourceSection = 'div#shorta1_src div.highlight';
+showPreTeXtButton = '#ptx_shorta_src_show';
+hidePreTeXtButton = '#ptx_shorta_src_hide';
+preTeXtSection = 'div#ptx_shorta_src div.highlight';
+chooseFileButton = '#shortattach1_fileme';
+markAsCompletedB = '.buttonAskCompletion';
+completedButton = '.buttonConfirmCompletion';
+checkMark_CompletedB = '.glyphicon-ok'
+
 
 //Activity 2.6.1 selectors
 textArea2_6_1 = '#shorta1_solution';
