@@ -365,6 +365,8 @@ async performQ3DragAndDrop() {
   await this.page.locator(this.q3DragToAnswerCBlock).dragTo(this.page.locator(this.q3AnswerCDrop));
 }
 
+/*This method is no longer used in the test; the positions of the blocks change and are not fixed when the user
+  clicks Reset/
 async getAnswerStartPositions(): Promise<any[]> {
   const positions = [];
   // Assuming there are three draggable elements, adjust the selector if needed
@@ -377,12 +379,14 @@ async getAnswerStartPositions(): Promise<any[]> {
       }
   }
   return positions;
-}
+}*/
 
 async clickResetButton() {
   await this.page.locator(this.q3ResetButton).click();
 }
 
+/*This method is no longer used in the test; the positions of the blocks change and are not fixed when the user
+  clicks Reset/
 async waitForPositionsReset(originalPositions: any[]): Promise<void> {
   await this.page.waitForSelector('#dnd2dnd2_drag1'); // Ensure at least one draggable element is on the page
 
@@ -400,7 +404,7 @@ async waitForPositionsReset(originalPositions: any[]): Promise<void> {
           originalPosition // Passing original position for comparison
       );
   }
-}
+}*/
 
 async isQ3FeedbackVisible() {
   const feedbackLocator = this.page.locator('#dnd2_feedback');

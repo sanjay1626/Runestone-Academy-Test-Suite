@@ -257,14 +257,14 @@ test.describe('Exam question 3 (This is a drag n drop question.)', () => {
                 let textbookPage = await new OverviewTimedExamQuestionsPage(page);
                 await textbookPage.clickStartButton();
                 await textbookPage.navigateThroughPages(2);
-                const originalPositions = await textbookPage.getAnswerStartPositions();
+                //const originalPositions = await textbookPage.getAnswerStartPositions();
                 await textbookPage.performQ3DragAndDrop();
                 await textbookPage.clickResetButton();
-        // Wait for the elements to return to their original positions
-                await textbookPage.waitForPositionsReset(originalPositions);
-        // Verify the position of each element after reset
-                const resetPositions = await textbookPage.getAnswerStartPositions();
-                expect(resetPositions).toEqual(expect.arrayContaining(originalPositions));
+                const dragZone = page.locator('.rsdraggable.dragzone');
+
+                await expect(dragZone.locator('#dnd2dnd2_drag1')).toBeVisible();
+                await expect(dragZone.locator('#dnd2dnd2_drag2')).toBeVisible();
+                await expect(dragZone.locator('#dnd2dnd2_drag3')).toBeVisible();
         });
 
 test.describe('Exam question 4 (Fill in the blanks to make the following sentence: “The red car drove away”)', () => {
