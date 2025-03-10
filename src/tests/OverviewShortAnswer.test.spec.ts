@@ -232,7 +232,7 @@ test.describe('Test Short Answer page text areas', () => {
     test('User enters 100,000 characters in the text area', async ({ page }) => {
         let textbookPage = await new OverviewShortAnswerPage(page);
             //  When: I enter 100,000 characters in the text area 2.6.1
-            const longText = 'A'.repeat(100000);
+            let longText = 'A'.repeat(100000);
             await page.locator(textbookPage.textArea2_6_1).fill(longText);
             //  And: I click the save button
             await textbookPage.clickSaveButton2_6_1();
@@ -244,7 +244,7 @@ test.describe('Test Short Answer page text areas', () => {
     test('User enters 1,000,000 characters in the text area', async ({ page }) => {
     let textbookPage = await new OverviewShortAnswerPage(page);
         //  When: I enter 1,000,000 characters in the text area 2.6.1
-        const longText = 'A'.repeat(1000000);
+        let longText = 'A'.repeat(1000000);
         await page.locator(textbookPage.textArea2_6_1).fill(longText);
         //  And: I click the save button
         await textbookPage.clickSaveButton2_6_1();
@@ -256,7 +256,7 @@ test.describe('Test Short Answer page text areas', () => {
     test('User enters 10,000,000 characters in the text area', async ({ page }) => {
         let textbookPage = await new OverviewShortAnswerPage(page);
             //  When: I enter 10,000,000 characters in the text area 2.6.1
-            const longText = 'A'.repeat(10000000);
+            let longText = 'A'.repeat(10000000);
             await page.locator(textbookPage.textArea2_6_1).fill(longText);
             //  And: I click the save button
             await textbookPage.clickSaveButton2_6_1();
@@ -265,6 +265,102 @@ test.describe('Test Short Answer page text areas', () => {
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
         });
 
-    
+        test('User enters different character types in the text area and saves', async ({ page }) => {
+            let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I enter special characters in the text area 2.6.1
+            let specialText = '!@#$%^&*()_+={}[]"|:;<>,.?/';
+            await page.locator(textbookPage.textArea2_6_1).fill(specialText);
+            //  And: I click the save button
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("Special characters are entered and validated successfully.")
+
+            //  When: I enter spaces And save
+            let spaces = "a a  a   a    a     a      a       a";
+            await page.locator(textbookPage.textArea2_6_1).fill(spaces);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("Spaces are entered and validated successfully.")
+
+            //  When: I enter numerical characters And save
+            let numericalText = "0123456789";
+            await page.locator(textbookPage.textArea2_6_1).fill(numericalText);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("Numerical characters are entered and validated successfully.")
+
+            //  When: I enter foreign characters And save
+            let foreignText = "世界مرحباпривет";
+            await page.locator(textbookPage.textArea2_6_1).fill(foreignText);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("Foreign characters are entered and validated successfully.")
+
+            //  When: I enter emoji characters And save
+            let emojiText = "😀👍🏽❤️";
+            await page.locator(textbookPage.textArea2_6_1).fill(emojiText);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("Emoji characters are entered and validated successfully.")
+
+        });
+
+        test('User enters programming text in the text area', async ({ page }) => {
+            let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I enter a SQL query string And save
+            let sqlText = "SELECT column1, column2 FROM table_name;";
+            await page.locator(textbookPage.textArea2_6_1).fill(sqlText);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("SQL query text is entered and validated successfully.")
+
+            //  When: I enter a HTML string And save
+            let htmlText =  "<script>alert('Hello')</script>";
+            await page.locator(textbookPage.textArea2_6_1).fill(htmlText);
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+            console.log("HTML text is entered and validated successfully.")
+        });
+
+        test('User enters new lines in the text area', async ({ page }) => {
+            let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I enter new lines in the text area 2.6.1
+            await page.locator(textbookPage.textArea2_6_1).fill("First line\n\n\n\n\n\nSecond line");
+            //  And: I click the save button
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+        });
+        
+        test('User copies text and pastes in the text area', async ({ page }) => {
+            let textbookPage = await new OverviewShortAnswerPage(page);
+            //  When: I copy all text in the page
+            await page.keyboard.press("Control+A");
+            await page.keyboard.press("Control+C");         
+            //  And: I paste the text in the text area 2.6.1
+            await page.locator(textbookPage.textArea2_6_1).focus();
+            await page.keyboard.press("Control+V");
+            //  And: I click the save button
+            await textbookPage.clickSaveButton2_6_1();
+            //  Then: I should see a message informing the answer has been saved
+            await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
+            await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
+        });
+       
 
 });
