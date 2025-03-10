@@ -24,6 +24,7 @@ preTeXtSection = 'div#ptx_shorta_src div.highlight';
 chooseFileButton = '#shortattach1_fileme';
 markAsCompletedB = '.buttonAskCompletion';
 completedButton = '.buttonConfirmCompletion';
+checkMark_CompletedB = '.glyphicon-ok'
 
 
 //Activity 2.6.1 selectors
