@@ -15,6 +15,9 @@ export class OverviewShortAnswerPage extends TextbookPage{
 headingText = "section#short-answer > h1";
 sectionNumber = "span.section-number";
 saveButton = '.btn-success';
+showSourceButton = '#shorta1_src_show';
+hideSourceButton = '#shorta1_src_hide';
+sourceSection = 'div#shorta1_src div.highlight'; 
 
 //Activity 2.6.1 selectors
 textArea2_6_1 = '#shorta1_solution';

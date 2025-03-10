@@ -143,15 +143,16 @@ test.describe('Test Save Function', () => {
 
 test.describe('Test Other Page Elements', () => {
     test('User clicks the Source button', async ({ page }) => {
+        let textbookPage = new OverviewShortAnswerPage(page);
         //  When: I click the "Show Source" button
-        await expect(page.locator('#shorta1_src_show')).toContainText("Show Source");
-        await page.locator('#shorta1_src_show').click();
+        await expect(page.locator(textbookPage.showSourceButton)).toContainText("Show Source");
+        await page.locator(textbookPage.showSourceButton).click();
         //  Then: I should see the source section
-        await expect(page.locator('div#shorta1_src div.highlight')).toBeVisible();
-        await expect(page.locator('div#shorta1_src div.highlight')).toContainText(" shorta1 You can ask your students to answer reflective questions or short essays in the box provided. ");
+        await expect(page.locator(textbookPage.sourceSection)).toBeVisible();
+        await expect(page.locator(textbookPage.sourceSection)).toContainText(" shorta1 You can ask your students to answer reflective questions or short essays in the box provided. ");
         //  And: I should see the "Hide Source" button
-        await expect(page.locator('#shorta1_src_hide')).toBeVisible();
-        await expect(page.locator('#shorta1_src_hide')).toContainText("Hide Source");
+        await expect(page.locator(textbookPage.hideSourceButton)).toBeVisible();
+        await expect(page.locator(textbookPage.hideSourceButton)).toContainText("Hide Source");
 
         //  When: I click the "Hide Source" button
         await page.locator('#shorta1_src_hide').click();
@@ -275,7 +276,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("Special characters are entered and validated successfully.")
+            console.log("Special characters are entered and accepted successfully.")
 
             //  When: I enter spaces And save
             let spaces = "a a  a   a    a     a      a       a";
@@ -284,7 +285,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("Spaces are entered and validated successfully.")
+            console.log("Spaces are entered and accepted successfully.")
 
             //  When: I enter numerical characters And save
             let numericalText = "0123456789";
@@ -293,7 +294,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("Numerical characters are entered and validated successfully.")
+            console.log("Numerical characters are entered and accepted successfully.")
 
             //  When: I enter foreign characters And save
             let foreignText = "世界مرحباпривет";
@@ -302,7 +303,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("Foreign characters are entered and validated successfully.")
+            console.log("Foreign characters are entered and accepted successfully.")
 
             //  When: I enter emoji characters And save
             let emojiText = "😀👍🏽❤️";
@@ -311,7 +312,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("Emoji characters are entered and validated successfully.")
+            console.log("Emoji characters are entered and accepted successfully.")
 
         });
 
@@ -324,7 +325,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("SQL query text is entered and validated successfully.")
+            console.log("SQL query text is entered and accepted successfully.")
 
             //  When: I enter a HTML string And save
             let htmlText =  "<script>alert('Hello')</script>";
@@ -333,7 +334,7 @@ test.describe('Test Short Answer page text areas', () => {
             //  Then: I should see a message informing the answer has been saved
             await expect(page.locator(textbookPage.feedback2_6_1)).toBeVisible();
             await expect(page.locator(textbookPage.feedback2_6_1)).toContainText("Your answer has been saved.");
-            console.log("HTML text is entered and validated successfully.")
+            console.log("HTML text is entered and accepted successfully.")
         });
 
         test('User enters new lines in the text area', async ({ page }) => {
