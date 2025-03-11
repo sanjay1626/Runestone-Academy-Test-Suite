@@ -20,7 +20,7 @@ test.describe('Test Question 1 (Morning)', () => {
     test('Correct answer should yield a success message', async ({ page }) => {
         let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
         let checkButton = page.locator(textbookPage.checkButton).nth(0);
-        let successMessage = page.locator(textbookPage.successMessage);
+        let successMessage = page.locator(textbookPage.q1SuccessMessage);
         await textbookPage.q1CorrectAnswer();
         await expect(checkButton).toBeVisible();
         await checkButton.click();
@@ -362,7 +362,7 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
     test('Correct answer should yield a success message', async ({ page }) => {
         let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
         let checkButton = page.locator(textbookPage.checkButton).nth(4);
-        await textbookPage.q5CorrectAnswer
+        await textbookPage.q5CorrectAnswer();
         await expect(checkButton).toBeVisible;
         await checkButton.click();
         await expect(page.locator('#parsons-5-message')).toBeVisible;
