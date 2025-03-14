@@ -150,22 +150,22 @@ async q1DragBlocksFromRightToLeft(){
 }
 
 async q1ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(0)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(0)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(0).click();
 }
 
 async q1ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(0)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(0)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(0).click();
 }
 
 async clickShowPretextButton(){
-  await expect(this.page.locator(this.morningShowPretextButton)).toBeVisible;
+  await expect(this.page.locator(this.morningShowPretextButton)).toBeVisible();
   await this.page.locator(this.morningShowPretextButton).click();
 }
 
 async clickHidePretextButton(){
-  await expect(this.page.locator(this.morningHidePretextButton)).toBeVisible;
+  await expect(this.page.locator(this.morningHidePretextButton)).toBeVisible();
   await this.page.locator(this.morningHidePretextButton).click();
 }
 
@@ -218,12 +218,12 @@ async q2DragBlocksFromRightToLeft(){
 }
 
 async q2ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(1)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(1)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(1).click();
 }
 
 async q2ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(1)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(1)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(1).click();
 }
 
@@ -285,17 +285,17 @@ async q3DragBlocksFromRightToLeft(){
 }
 
 async q3ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(2)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(2)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(2).click();
 }
 
 async q3ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(2)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(2)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(2).click();
 }
 
 async q3ClickHelpButton(){
-  await expect(this.page.locator(this.parsons3HelpMeButton)).toBeVisible;
+  await expect(this.page.locator(this.parsons3HelpMeButton)).toBeVisible();
   await this.page.locator(this.parsons3HelpMeButton).click();
 }
 // Question 4 Drag and Drop Methods //
@@ -357,12 +357,12 @@ async q4DragBlocksFromRightToLeft(){
 }
 
 async q4ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(3)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(3)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(3).click();
 }
 
 async q4ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(3)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(3)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(3).click();
 }
 
@@ -419,12 +419,12 @@ async q5DragBlocksFromRightToLeft(){
 }
 
 async q5ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(4)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(4)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(4).click();
 }
 
 async q5ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(4)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(4)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(4).click();
 }
 
@@ -478,12 +478,12 @@ async q6DragBlocksFromRightToLeft(){
 }
 
 async q6ClickShowSourceButton(){
-  await expect(this.page.locator(this.showSourceButton).nth(5)).toBeVisible;
+  await expect(this.page.locator(this.showSourceButton).nth(5)).toBeVisible();
   await this.page.locator(this.showSourceButton).nth(5).click();
 }
 
 async q6ClickHideSourceButton(){
-  await expect(this.page.locator(this.hideSourceButton).nth(5)).toBeVisible;
+  await expect(this.page.locator(this.hideSourceButton).nth(5)).toBeVisible();
   await this.page.locator(this.hideSourceButton).nth(5).click();
 }
 }

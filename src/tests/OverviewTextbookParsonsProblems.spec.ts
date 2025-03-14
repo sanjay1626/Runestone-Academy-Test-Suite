@@ -363,9 +363,9 @@ test.describe('Test Question 5 (Java Countdown Paired 2)', () => {
         let textbookPage = await new OverviewTextbookParsonsProblemsPage(page);
         let checkButton = page.locator(textbookPage.checkButton).nth(4);
         await textbookPage.q5CorrectAnswer();
-        await expect(checkButton).toBeVisible;
+        await expect(checkButton).toBeVisible();
         await checkButton.click();
-        await expect(page.locator('#parsons-5-message')).toBeVisible;
+        await expect(page.locator('#parsons-5-message')).toBeVisible();
         await expect(page.locator('#parsons-5-message')).toContainText('Perfect!');
     }); 
 
@@ -526,9 +526,9 @@ test.describe('Test Question 6 (Simple_Dag)', () => {
         await page.locator('#parsons-5-block-4').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 238, y: 350 }});
         await page.locator('#parsons-5-block-5').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 178, y: 350 }});
         await page.locator('#parsons-5-block-6').dragTo(page.locator('#parsons-5-answer'),  { targetPosition: { x: 0, y: 350 }});
-        await expect(checkButton).toBeVisible;
+        await expect(checkButton).toBeVisible();
         await checkButton.click();
-        await expect(page.locator('#parsons-5-message')).toBeVisible;
+        await expect(page.locator('#parsons-5-message')).toBeVisible();
         await expect(page.locator('#parsons-5-message')).toContainText('Perfect!');
         
     }); 
