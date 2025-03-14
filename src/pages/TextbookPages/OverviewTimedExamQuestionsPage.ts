@@ -458,7 +458,7 @@ async clickQ6RunButton() {
 }
 
 async waitForQ6TimeStampUpdate(_timeout = 1000) {
-  return await this.page.locator(this.q6TimeStamp).isVisible;
+  return await this.page.locator(this.q6TimeStamp).isVisible();
 }
 
 async getQ6InitialAttemptCount() {
@@ -499,7 +499,7 @@ async clickQ7RunButton() {
 }
 
 async waitForQ7TimeStampUpdate(timeout = 1000) {
-  return await this.page.locator(this.q6TimeStamp).isVisible;
+  return await this.page.locator(this.q6TimeStamp).isVisible();
 }
 
 async getQ7InitialAttemptCount() {

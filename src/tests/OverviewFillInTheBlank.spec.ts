@@ -111,7 +111,7 @@ test("Activity 2.2.2 - Verify correct input and interactions", async ({
   // Click the "X" button to close the Top Answer
   await textbookPage.closeTopAnswerModal();
   // Verify the Top Answer is not visible
-  await expect(textbookPage.topAnswer).not.toBeVisible;
+  await expect(textbookPage.topAnswer).not.toBeVisible();
 
   // Click "Show Source" button
   await textbookPage.clickShowSource(2);
